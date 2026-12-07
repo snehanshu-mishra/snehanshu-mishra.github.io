@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Portfolio · Snehanshu Mishra</title>
+<meta name="description" content="Agentic AI products in regulated financial services: how I decide what AI may do, how I test it before scaling, the engagements I have shaped and the agentic solutions I have built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #05203c;
+    --blue: #0770e3;
+    --blue-dark: #0062cc;
+    --sky: #e8f2fe;
+    --lavender-2: #f5f2fb;
+    --purple: #6b5da3;
+    --green: #1f8a5b;
+    --green-soft: #e7f5ee;
+    --amber: #a8641c;
+    --amber-soft: #fbf1e4;
+    --ink: #111236;
+    --body: #26324a;
+    --muted: #6b7688;
+    --line: #dde2ea;
+    --page: #f3f4f8;
+    --surface: #ffffff;
+    --shadow: 0 4px 14px rgba(5, 32, 60, 0.06);
+    --shadow-hover: 0 18px 42px rgba(28, 44, 63, 0.14);
+    --radius: 14px;
+    --shell: min(1080px, calc(100vw - 40px));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eef1f7;
+      --body: #c9d1de;
+      --muted: #93a0b4;
+      --line: #22364f;
+      --page: #071628;
+      --surface: #0c2138;
+      --sky: #0f2c4c;
+      --lavender-2: #1b2440;
+      --purple: #b7a9ef;
+      --blue: #3d8ff0;
+      --blue-dark: #2a7fe6;
+      --green: #5fcf9a;
+      --green-soft: #0f2e25;
+      --amber: #e7a85c;
+      --amber-soft: #33240f;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--page); }
+  body {
+    margin: 0; min-width: 320px;
+    color: var(--ink); background: var(--page);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; }
+  .shell { width: var(--shell); margin-inline: auto; position: relative; z-index: 2; }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; overflow: hidden; color: #fff;
+    background:
+      radial-gradient(ellipse 80% 50% at 72% 8%, rgba(7, 112, 227, 0.28), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 20% 85%, rgba(0, 60, 140, 0.18), transparent 55%),
+      linear-gradient(180deg, #05203c 0%, #041a30 100%);
+    padding-bottom: 44px;
+  }
+  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.6; }
+  .hero::after {
+    content: ""; position: absolute; inset: auto -8vw -140px auto;
+    width: 520px; height: 520px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 52px rgba(255, 255, 255, 0.025), 0 0 0 104px rgba(255, 255, 255, 0.018);
+    pointer-events: none;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 60px; }
+  .brand { color: #fff; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 14px; height: 14px; opacity: 0.7; }
+  .topnav { display: flex; gap: 4px; }
+  .topnav a { color: #c3d2e4; font-size: 12.5px; font-weight: 550; padding: 6px 11px; border-radius: 999px; transition: background 160ms ease, color 160ms ease; }
+  .topnav a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; text-decoration: none; }
+  @media (max-width: 760px) { .topnav { display: none; } }
+
+  .hero-copy { padding-top: 48px; max-width: 720px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06);
+    color: #cfe0f5; font-size: 10.5px; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4fb3ff; box-shadow: 0 0 0 4px rgba(79, 179, 255, 0.18); }
+  .hero h1 { margin: 18px 0 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.035em; font-weight: 700; }
+  .hero-copy p { margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #b5c6da; max-width: 640px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background 160ms ease, transform 160ms ease, border-color 160ms ease; }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-primary { background: #0770e3; color: #fff; }
+  .btn-primary:hover { background: #0062cc; }
+  .btn-glass { border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: #eaf1f9; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 40px; }
+  .stat { padding: 14px 16px 13px; border-radius: var(--radius); border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .stat b { display: block; font-size: 21px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .stat span { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: #a9bbd0; }
+  @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .hero-copy > *, .stats { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+  .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.35s; }
+  .stats { animation-delay: 0.45s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-copy > *, .stats { opacity: 1; animation: none; }
+    .btn:hover, .card:hover { transform: none; }
+  }
+
+  .tag {
+    flex: 0 0 auto;
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 11px; font-weight: 600; line-height: 1.4;
+    background: var(--lavender-2); color: var(--purple);
+    white-space: nowrap;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+  .kind {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--sky); color: var(--blue); white-space: nowrap;
+  }
+  .kind.live { background: var(--green-soft); color: var(--green); }
+  .kind.demo { background: var(--amber-soft); color: var(--amber); }
+
+  /* ── Sections ── */
+  main { padding: 8px 0 24px; }
+  section { padding: 44px 0 4px; }
+  section[hidden] { display: none; }
+  .kicker { margin: 0 0 4px; font-size: 10.5px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+  h2 { margin: 0 0 6px; font-size: clamp(19px, 1.9vw, 23px); letter-spacing: -0.025em; font-weight: 700; }
+  .section-lede { margin: 0 0 18px; font-size: 14px; color: var(--muted); max-width: 680px; }
+
+  .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transition: box-shadow 200ms ease, transform 200ms ease; }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  [data-tags][hidden] { display: none !important; }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .principle { padding: 18px 16px; }
+  .principle .n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sky); color: var(--blue); font-size: 12px; font-weight: 700; }
+  .principle h3 { margin: 12px 0 6px; font-size: 13.5px; font-weight: 650; letter-spacing: -0.01em; }
+  .principle p { margin: 0; font-size: 12.5px; color: var(--body); line-height: 1.55; }
+  @media (max-width: 960px) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .principles { grid-template-columns: 1fr; } }
+
+  /* case */
+  .case { padding: 24px 26px; margin-bottom: 14px; }
+  .case-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .case h3 { margin: 0; font-size: 17px; letter-spacing: -0.015em; font-weight: 650; }
+  .meta { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .case h4, .eng-body h4 { margin: 20px 0 8px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--purple); font-weight: 650; }
+  .case p, .case li, .eng-body p, .eng-body li { color: var(--body); font-size: 14px; line-height: 1.6; }
+  .case p, .eng-body p { margin: 0; }
+  .case ul, .eng-body ul { margin: 0; padding-left: 18px; }
+  .case li, .eng-body li { margin: 5px 0; }
+  @media (max-width: 560px) { .case { padding: 22px 20px; } }
+
+  /* flow diagram */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; margin-top: 4px; }
+  .step { flex: 1 1 0; min-width: 120px; padding: 12px 12px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
+  .step b { display: block; font-size: 12.5px; font-weight: 650; color: var(--ink); }
+  .step span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .step.human { background: var(--green-soft); border-color: transparent; }
+  .step.human b { color: var(--green); }
+  .arrow { display: flex; align-items: center; justify-content: center; width: 22px; color: var(--muted); font-size: 14px; flex: 0 0 22px; }
+  @media (max-width: 760px) {
+    .flow { flex-direction: column; }
+    .arrow { width: auto; height: 18px; flex-basis: 18px; transform: rotate(90deg); }
+  }
+
+  /* may / may not */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel { padding: 14px 16px; border-radius: 10px; }
+  .panel h5 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+  .panel ul { margin: 0; padding-left: 16px; }
+  .panel li { font-size: 13.5px; margin: 4px 0; }
+  .panel.ai { background: var(--sky); }
+  .panel.ai h5 { color: var(--blue); }
+  .panel.human { background: var(--green-soft); }
+  .panel.human h5 { color: var(--green); }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+
+  /* tests */
+  .tests { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .test { padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
+  .test .tlabel { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--lavender-2); color: var(--purple); }
+  .test h5 { margin: 10px 0 6px; font-size: 14px; font-weight: 650; }
+  .test p { font-size: 13.5px !important; }
+  .test .result { margin-top: 10px !important; padding: 9px 12px; border-radius: 8px; background: var(--sky); font-size: 13px !important; }
+  .test .result b { color: var(--blue); font-weight: 650; }
+  @media (max-width: 640px) { .tests { grid-template-columns: 1fr; } }
+
+  .outcome { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; padding: 12px 16px; border-radius: 10px; background: var(--sky); color: var(--body); font-size: 14px; }
+  .outcome b { color: var(--blue); white-space: nowrap; font-weight: 650; }
+  @media (max-width: 560px) { .outcome { flex-direction: column; gap: 4px; } }
+  .note { margin-top: 10px !important; font-size: 12.5px !important; color: var(--muted) !important; font-style: italic; }
+
+  /* scoring bars */
+  .score { display: grid; gap: 8px; margin-top: 14px; }
+  .bar { display: grid; grid-template-columns: 230px 1fr 44px; align-items: center; gap: 12px; font-size: 13px; color: var(--body); }
+  .bar .track { height: 8px; border-radius: 999px; background: var(--page); border: 1px solid var(--line); overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 999px; background: var(--blue); }
+  .bar.top .fill { background: var(--green); }
+  .bar b { font-weight: 650; font-size: 12.5px; text-align: right; color: var(--ink); }
+  @media (max-width: 600px) { .bar { grid-template-columns: 1fr 40px; } .bar .track { grid-column: 1 / -1; order: 3; } }
+
+  /* engagements (expandable case studies) */
+  .engs { display: grid; gap: 10px; }
+  .eng { overflow: hidden; }
+  .eng:hover { transform: none; }
+  .eng summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: start; padding: 18px 22px; }
+  .eng summary::-webkit-details-marker { display: none; }
+  .eng summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: var(--radius); }
+  .eng .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .eng h3 { margin: 0; font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
+  .eng .teaser { margin: 6px 0 0; font-size: 13.5px; color: var(--body); }
+  .eng .tags { margin-top: 10px; }
+  .chev { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); transition: transform 200ms ease, background 160ms ease; margin-top: 2px; }
+  .chev svg { width: 14px; height: 14px; }
+  .eng summary:hover .chev { background: var(--sky); color: var(--blue); }
+  .eng[open] .chev { transform: rotate(180deg); background: var(--sky); color: var(--blue); }
+  .eng-body { padding: 0 22px 22px; border-top: 1px solid var(--line); margin: 0 22px; padding-left: 0; padding-right: 0; }
+  .eng-body h4:first-child { margin-top: 16px; }
+  @media (max-width: 560px) { .eng summary { padding: 16px 18px; } .eng-body { margin: 0 18px; } }
+
+  /* builds */
+  .builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .build { padding: 20px 22px; }
+  .build .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .build h3 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+  .build p { margin: 8px 0 0; font-size: 13px; color: var(--body); line-height: 1.55; }
+  .build ul { margin: 8px 0 0; padding-left: 16px; }
+  .build li { font-size: 13px; color: var(--body); margin: 3px 0; }
+  @media (max-width: 760px) { .builds { grid-template-columns: 1fr; } }
+
+
+  /* toolkit */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .list { padding: 8px 24px 12px; }
+  .list h3 { margin: 14px 0 4px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--purple); font-weight: 650; }
+  .list ul { list-style: none; padding: 0; margin: 0; }
+  .list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+  .list li:last-child { border-bottom: 0; }
+  .list li small { display: block; margin-top: 2px; font-weight: 450; color: var(--muted); font-size: 12px; }
+  @media (max-width: 680px) { .two { grid-template-columns: 1fr; } }
+
+  .demo { padding: 10px; overflow: hidden; }
+  .demo video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #081228; }
+  .chapters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chapters button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; transition: background 160ms ease, border-color 160ms ease; }
+  .chapters button:hover, .chapters button[aria-pressed="true"] { background: var(--lavender-2); border-color: transparent; color: var(--purple); }
+  .chapters button span { color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .demo-note { margin: 10px 2px 0; font-size: 12px; color: var(--muted); }
+
+  footer { margin-top: 56px; color: #c3d2e4; background: linear-gradient(180deg, #05203c 0%, #041a30 100%); padding: 44px 0 48px; }
+  footer h2 { color: #fff; margin-bottom: 6px; }
+  footer p { margin: 0; font-size: 14px; }
+  footer .cta { margin-top: 18px; }
+  footer small { display: block; margin-top: 24px; font-size: 11.5px; color: #8ea3bd; }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="shell">
+    <div class="topbar">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Snehanshu Mishra</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#approach">Approach</a>
+        <a href="#assistant">Case study</a>
+        <a href="#choosing">Use cases</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#demo">Demo</a>
+        <a href="#builds">Agentic solutions</a>
+        <a href="#earlier">Earlier</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+    </div>
+
+    <div class="hero-copy">
+      <span class="eyebrow">AI Portfolio · Financial Services</span>
+      <h1>Agentic AI that people trust enough to use on live customer calls.</h1>
+      <p>I am a product manager for AI in regulated financial services. My work sits where AI meets accountability: deciding what an agent may do on its own and what a person must approve, testing that line with real users before scaling, and building working agents myself so I know what I am asking engineers for.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#assistant">See the case study</a>
+        <a class="btn btn-glass" href="../index.html">Full portfolio</a>
+        <a class="btn btn-glass" href="https://www.linkedin.com/in/snehanshu-mishra/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>50%+</b><span>less after-call work against a control group, in pilot</span></div>
+      <div class="stat"><b>2</b><span>controlled tests with live users before scaling an AI feature</span></div>
+      <div class="stat"><b>12</b><span>agentic AI use cases prioritised with leadership on value and risk</span></div>
+      <div class="stat"><b>5</b><span>agentic solutions I have built or am building</span></div>
+    </div>
+  </div>
+</header>
+
+
+<main class="shell">
+
+  <section id="approach">
+    <p class="kicker">How I work</p>
+    <h2>When is an AI feature ready to ship?</h2>
+    <p class="section-lede">No model is 100% accurate, so I judge readiness feature by feature against five conditions, agreed before anything is built.</p>
+    <div class="principles">
+      <div class="card principle"><span class="n">1</span><h3>Agree "good enough" first</h3><p>Decide up front what the AI may do (suggest) and may not do (act), and what accuracy that role needs.</p></div>
+      <div class="card principle"><span class="n">2</span><h3>Prove it before release</h3><p>Meet that bar in testing with real users and real cases before the feature goes live.</p></div>
+      <div class="card principle"><span class="n">3</span><h3>A person stays accountable</h3><p>Anything that affects a customer, directly or indirectly, is approved by a person. AI cannot be held accountable; its user can.</p></div>
+      <div class="card principle"><span class="n">4</span><h3>Log every answer and override</h3><p>Each AI output and each human correction is stored against the case, so decisions can be audited later.</p></div>
+      <div class="card principle"><span class="n">5</span><h3>Watch the override rate</h3><p>How often people overrule the AI is the first signal that quality is slipping, and it feeds the next release.</p></div>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <p class="kicker">Case study</p>
+    <h2>Agentic AI assistant for complaint calls</h2>
+    <p class="section-lede">A large UK financial services firm · Product Manager · 2026</p>
+
+    <article class="card case" data-tags="Agentic AI|Human in the loop|Regulated AI|Value case|Prototyping|Payments">
+      <div class="case-head"><span class="kind live">Live in production</span></div>
+
+      <h4>The problem</h4>
+      <p>Telephone is the main channel for complaints, and a complaint call runs about half an hour. During and after each call, colleagues took notes, categorised the issue against FCA definitions and started any agreed payments by hand. Misfiling a complaint is a regulatory and customer-harm risk, so speed could not come at the cost of control.</p>
+
+      <h4>How the assistant works</h4>
+      <div class="flow" role="list">
+        <div class="step" role="listitem"><b>Live call</b><span>Streaming transcript, processed while the call is still in progress</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step" role="listitem"><b>Orchestrator</b><span>Coordinates the agents through a shared state store, with a compaction agent keeping context lean</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step" role="listitem"><b>Specialist agents</b><span>Intent detection, product identification, summarisation, categorisation, rules evaluation, case summary, payment detection</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step human" role="listitem"><b>Colleague reviews</b><span>Accepts or overrides every output, giving a reason when overruling a high-risk decision</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step" role="listitem"><b>Audit events</b><span>Every AI response and override logged against the session and case</span></div>
+      </div>
+      <p class="note">The solution architects owned the architecture. I owned the product: requirements, triage and payment logic, prototypes and the release.</p>
+
+      <h4>Inside the two highest-risk agents</h4>
+      <div class="tests">
+        <div class="test">
+          <span class="tlabel">Rule-governed LLM triage</span>
+          <h5>Query, concern or complaint?</h5>
+          <p>The triage agent answers four questions about the live transcript: is the customer dissatisfied (read from sentiment), is it about the firm's own product or service, has the customer lost money, and if not, have they suffered more than minor distress or inconvenience. Fixed classification rules in the agent's instructions turn the answers into a query, concern or complaint. A complaint goes to a level-two colleague with a case ID for audit.</p>
+        </div>
+        <div class="test">
+          <span class="tlabel">Payment detection engine</span>
+          <h5>What did we promise the customer?</h5>
+          <p>The payment agent reads the transcript and extracts any payment agreed on the call, financial or non-financial: refunds for the firm's errors, goodwill gestures and compensation for financial loss. It pre-fills a recommendation only. Account details come from system integrations, a colleague authorises every payment, and downstream systems then process it.</p>
+        </div>
+      </div>
+
+      <h4>What the AI may do, and what a person decides</h4>
+      <div class="split">
+        <div class="panel ai">
+          <h5>The AI suggests</h5>
+          <ul>
+            <li>A query, concern or complaint classification, through a rule-governed LLM triage step</li>
+            <li>A call summary the colleague can edit</li>
+            <li>A pre-filled payment recommendation taken from what was agreed on the call</li>
+          </ul>
+        </div>
+        <div class="panel human">
+          <h5>A person decides</h5>
+          <ul>
+            <li>Every payment. Account details come from system integrations, never from the model</li>
+            <li>Whether the classification and summary are right before anything is submitted</li>
+            <li>Why they overrode a high-risk AI decision, which is captured as a reason</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Testing with users before scaling</h4>
+      <div class="tests">
+        <div class="test">
+          <span class="tlabel">Test 1 · Pilot vs control</span>
+          <h5>Does it actually save time?</h5>
+          <p>A pilot group of colleagues used the assistant on live complaint calls while a control group on the same queues worked as before.</p>
+          <p class="result"><b>Result.</b> After-call work fell by more than half against the control group.</p>
+        </div>
+        <div class="test">
+          <span class="tlabel">Test 2 · Two versions</span>
+          <h5>Can the AI submit on its own?</h5>
+          <p>Ten colleagues per group, for a week. One version required a review of the AI's capture before submitting; the other auto-submitted when the call ended.</p>
+          <p class="result"><b>Result.</b> The reviewed version won. Colleagues did not trust the AI to submit alone, so I advised leadership to keep a person in the loop and the auto-submit plan was dropped.</p>
+        </div>
+      </div>
+
+      <h4>Sizing it for real-time load</h4>
+      <p>I built the capacity model myself in Excel from about 18 months of hourly call data: a handle-time roll-up, throughput per colleague, a ceiling for the next release, and demand, concurrency and staffing scenarios up to a mass-incident peak. It set how many simultaneous live calls the agents had to keep up with.</p>
+
+      <h4>Making it observable, controlled and governed</h4>
+      <p>For the next release I scoped 45 requirements across six functions in six to eight weeks:</p>
+      <ul>
+        <li><b>AI observability, 20 requirements.</b> Every AI response and every colleague override is logged as an audit event against the session and case, so AI performance, interventions and customer outcomes can be tracked. I took four architecture options to the architects, who chose event-driven telemetry alongside the existing reporting. Capture is live; the data teams are building the dashboards.</li>
+        <li><b>Payment controls, 10 requirements.</b> Controls for refunds, goodwill gestures and redress made in AI-assisted journeys, so money moves only after a colleague signs off.</li>
+        <li><b>AI governance and non-functional, 15 requirements.</b> Decision traceability, evidence lineage, explainability, resilience, security, monitoring and exception handling for colleague-in-the-loop decisions.</li>
+      </ul>
+
+      <h4>What else I did</h4>
+      <ul>
+        <li>Prototyped the colleague and customer journeys in Figma before any code was written, including a concept for a chat channel in the mobile app where an LLM tries to resolve the issue and hands over to a person when it cannot. Stakeholders used the prototypes to write user stories.</li>
+        <li>Sat with 10 pilot super-users on live calls and interviewed them afterwards. Their feedback became a fast-follow release of 20+ fixes and 5 features, including lighter concern capture and a recorded reason whenever a colleague overrides a high-risk AI decision.</li>
+        <li>Owned the product side of the business case: the savings model and the LLM cost-per-call model, comparing what the agents cost to run on each complaint call with the projected saving per call.</li>
+        <li>Now owning requirements and design, with the product owner, for the next complaints programme: complaint prevention, a resolution agent, complex multi-system resolution and live quality assurance, prototyped as a real-time green or red quality signal with nudges to the colleague mid-call.</li>
+      </ul>
+
+      <div class="outcome"><b>Outcome</b><span>Released to production within six months of my joining, now in a phased rollout, with a person accountable for every decision that touches a customer.</span></div>
+      <div class="tags">
+        <span class="tag">Multi-agent orchestration</span><span class="tag">Real-time voice AI</span><span class="tag">Rule-governed LLM triage</span><span class="tag">Structured extraction</span><span class="tag">Human in the loop</span><span class="tag">AI observability</span><span class="tag">Controlled pilots</span><span class="tag">Capacity modelling</span><span class="tag">LLM unit economics</span><span class="tag">AI governance</span><span class="tag">Figma</span>
+      </div>
+    </article>
+  </section>
+
+  <section id="choosing">
+    <p class="kicker">Product strategy</p>
+    <h2>Choosing what AI should do first</h2>
+    <p class="section-lede">Most of the value in AI product work is picking the right problem. Two examples of how I score and sequence use cases.</p>
+
+    <article class="card case" data-tags="Use-case discovery|Roadmap|Agentic AI|Value case|Human in the loop">
+      <div class="case-head"><h3>A 12-use-case agentic AI roadmap, agreed with leadership</h3><span class="kind">Delivered</span></div>
+      <p class="meta">A large UK financial services firm · customer operations</p>
+      <h4>What I did</h4>
+      <ul>
+        <li>Built a value-benefit framework and presented it to the customer operations directors to decide which of 12 agentic AI use cases to build first.</li>
+        <li>Scored each use case on customer impact, satisfaction, colleague time saved, cost, regulatory and conduct risk, technical feasibility and time to value.</li>
+        <li>Kept a person in the loop in every use case, and balanced quick wins against harder, fuller automation.</li>
+        <li>Was candid about capability limits: when a plan emerged to drop human review on some call types, I told the directors the AI was not yet accurate enough to run unsupervised on everything, and review stayed.</li>
+        <li>Owned the agentic transformation charter that frames the roadmap.</li>
+      </ul>
+      <div class="outcome"><b>Outcome</b><span>The first use case is live, and the prioritised scope is now in delivery.</span></div>
+      <div class="tags">
+        <span class="tag">AI portfolio strategy</span><span class="tag">Value-benefit scoring</span><span class="tag">Executive alignment</span><span class="tag">Human-in-the-loop operating model</span><span class="tag">Roadmap sequencing</span>
+      </div>
+    </article>
+
+    <article class="card case" data-tags="Use-case discovery|Human in the loop">
+      <div class="case-head"><h3>From 17 ideas to one agent in production</h3><span class="kind">Self-initiated</span></div>
+      <p class="meta">For project managers and business analysts</p>
+      <h4>How I scored them</h4>
+      <p>A six-step method: set the objective, define the personas (business analysts and project managers, plus use cases that serve both), fix the criteria, score each use case from 1 to 5 on business value, ease of implementation and ease of data sharing for a total out of 15, check which tools could deliver the top ones, then consolidate a ranked list with a demo. 17 use cases across six categories, from requirements and documentation to Jira support, meetings and planning.</p>
+      <div class="score">
+        <div class="bar top"><span>Draft answers for project risk forms</span><div class="track"><div class="fill" style="width:80%"></div></div><b>12/15</b></div>
+        <div class="bar"><span>Draft test cases, process flows, minutes</span><div class="track"><div class="fill" style="width:73.3%"></div></div><b>11/15</b></div>
+        <div class="bar"><span>Find risks across a whole Jira board</span><div class="track"><div class="fill" style="width:33.3%"></div></div><b>5/15</b></div>
+      </div>
+      <h4>What I built</h4>
+      <p>A Copilot Studio agent that drafts yes-or-no answers and rationales for a mandatory 50+ question project risk assessment, from the project's own documents, emails and discovery outputs. The form spans five sections and 15+ risk types: conduct and regulatory, data and technology, economic crime, financial and model, and operational, people, climate and strategic risk. The project manager checks the draft and a review group agrees the final form.</p>
+      <div class="outcome"><b>Outcome</b><span>About 30 minutes instead of six hours per project, live with 100+ active project managers.</span></div>
+      <div class="tags">
+        <span class="tag">Use-case scoring</span><span class="tag">Copilot Studio</span><span class="tag">Document-grounded drafting</span><span class="tag">Human review</span><span class="tag">Risk and compliance</span>
+      </div>
+    </article>
+  </section>
+
+  <section id="engagements">
+    <p class="kicker">Other engagements</p>
+    <h2>Proposals and internal projects</h2>
+    <p class="section-lede">Work beyond my main programme: proposals for financial services firms across North America, the UK and the Gulf, and internal projects. Open any card to read the case study.</p>
+
+    <div class="engs">
+
+      <details class="card eng" data-tags="Proposals|Agentic AI|Sovereign AI|Regulated AI|Value case|Operating model|Human in the loop">
+        <summary>
+          <div>
+            <div class="top"><h3>Agentic AI centre of excellence for business analysis</h3><span class="kind">Proposal</span></div>
+            <p class="meta">A Saudi financial services firm · request for information through to proposal · 2026</p>
+            <p class="teaser">Designing an agentic operating model for a business analysis team that also had to pass Saudi data-residency rules.</p>
+            <div class="tags"><span class="tag">Sovereign AI</span><span class="tag">Open-weight LLMs</span><span class="tag">Model selection</span><span class="tag">Data residency</span><span class="tag">Agent hierarchy</span><span class="tag">Value case</span><span class="tag">Proposal</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The problem</h4>
+          <p>The firm's business analysis team could not keep pace with demand for change and had no standard way to size work. It wanted a partner to set up a centre of excellence with AI built in. Any AI had to stay inside Saudi data-residency rules, which ruled out sending the firm's data to offshore frontier-model APIs.</p>
+          <h4>What I did</h4>
+          <ul>
+            <li>Drove the core bid work in a team of two to three, alongside my main product work.</li>
+            <li>Captured discovery on the first call with the firm. Those notes became the baseline for the value case.</li>
+            <li>Wrote the point of view and approach sections, and assembled the submission.</li>
+            <li>Built the value-case model that became the proposal's headline number.</li>
+            <li>Co-built a comparison of LLM deployment options for the firm: self-hosted open-weight models (Llama, Mistral, Falcon, Qwen, DeepSeek) on the firm's own infrastructure against frontier models on an in-country sovereign cloud, scored on model ownership, data sovereignty, cost efficiency, speed to deploy and model quality.</li>
+            <li>Co-built a sovereignty briefing for the firm's senior stakeholders comparing three model families: Arabic-capable open-weight models such as Falcon and Jais as the primary choice, a national sovereign model as a complement, and global frontier models only through approved in-country hosting. The principle: size the model to the task, since requirements drafting and summarising run well on 7B to 34B models.</li>
+            <li>Built a 52-slide enablement deck for the firm's teams on Claude, Claude Code and agent building.</li>
+          </ul>
+          <h4>What we proposed</h4>
+          <ul>
+            <li>A path from human analyst pods to human-and-agent pods to fully agentic pods, with people keeping the judgement and stakeholder calls.</li>
+            <li>Control-tower functions mapped to agents (demand intake, prioritisation, capacity, performance and continuous improvement) in an orchestrator, super-agent and utility-agent hierarchy.</li>
+            <li>Agents across the analysis lifecycle, from demand intake and requirement drafting to traceability, gap analysis, change impact, test validation and release readiness, on a model-agnostic platform hosted in-country, with none of the firm's data used to train external models.</li>
+          </ul>
+          <div class="outcome"><b>Recommendation</b><span>The hosting recommendation matured as the residency limits became clear: open-weight models in-country as the foundation, with frontier models only through approved in-country hosting for narrow, hard tasks. My value case showed more change delivered at the same headcount, staged so each phase pays back.</span></div>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Proposals|Use-case discovery|Roadmap">
+        <summary>
+          <div>
+            <div class="top"><h3>Finance AI use cases and roadmap</h3><span class="kind">Proposal</span></div>
+            <p class="meta">A global financial services firm · finance function</p>
+            <p class="teaser">Finding where generative AI helps a finance function, and planning how to deliver it.</p>
+            <div class="tags"><span class="tag">Use-case discovery</span><span class="tag">Roadmap</span><span class="tag">Proposals</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The problem</h4>
+          <p>The firm's finance AI team wanted to know where generative AI would create value across finance work, and how to get it delivered.</p>
+          <h4>What I did</h4>
+          <ul>
+            <li>With the pursuit team, identified and prioritised generative AI use cases for the finance function, then created the roadmap, team structure and delivery plan.</li>
+            <li>Covered the market research, use-case prioritisation, value case and approach sections.</li>
+          </ul>
+          <div class="outcome"><b>Output</b><span>A prioritised set of finance AI use cases with a roadmap, team and plan to deliver them.</span></div>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Proposals|Sovereign AI|Regulated AI">
+        <summary>
+          <div>
+            <div class="top"><h3>AI strategy under Saudi data-residency rules</h3><span class="kind">Proposals</span></div>
+            <p class="meta">Saudi-regulated financial services firms · Gulf market · 2026</p>
+            <p class="teaser">Making agentic AI proposals deployable where frontier models cannot be hosted in-country.</p>
+            <div class="tags"><span class="tag">Sovereign AI</span><span class="tag">Regulated AI</span><span class="tag">Proposals</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The problem</h4>
+          <p>Firms in Saudi Arabia wanted AI strategies and agentic AI solutions, but local rules keep sensitive data, and the model inference that reads it, inside the country. The frontier models used elsewhere were not available for in-country deployment.</p>
+          <h4>What I did</h4>
+          <ul>
+            <li>Evaluated models that could be deployed within the constraint, so each proposal carried a workable hosting approach.</li>
+            <li>Contributed research, use-case prioritisation, value cases and approach sections to AI strategy proposals for the Saudi and wider Gulf market.</li>
+          </ul>
+          <div class="outcome"><b>Outcome</b><span>Proposals designed around what in-country rules allow, instead of assuming public AI services.</span></div>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Proposals|Payments">
+        <summary>
+          <div>
+            <div class="top"><h3>Corporate payments modernisation</h3><span class="kind">Proposal</span></div>
+            <p class="meta">A North American financial services firm</p>
+            <p class="teaser">Shaping a proposal to modernise a firm's corporate payments.</p>
+            <div class="tags"><span class="tag">Payments</span><span class="tag">Proposals</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The problem</h4>
+          <p>The firm was looking for a partner to modernise its corporate payments.</p>
+          <h4>What I did</h4>
+          <ul>
+            <li>Contributed the market research, use-case identification, value case and point-of-view sections of the proposal.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Agentic AI|Payments">
+        <summary>
+          <div>
+            <div class="top"><h3>Agentic AI for payment disputes</h3><span class="kind">Point of view</span></div>
+            <p class="meta">Point of view · May 2026</p>
+            <p class="teaser">How agentic AI can support corporate payment dispute resolution.</p>
+            <div class="tags"><span class="tag">Agentic AI</span><span class="tag">Payments</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>What it is</h4>
+          <p>A point of view on applying agentic AI to corporate payment dispute resolution, used in conversations with financial services firms.</p>
+          <h4>What I did</h4>
+          <ul>
+            <li>Co-authored the point of view.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Operating model|Agentic AI|Human in the loop">
+        <summary>
+          <div>
+            <div class="top"><h3>Business analysis centre of excellence</h3><span class="kind">Internal</span></div>
+            <p class="meta">Internal project</p>
+            <p class="teaser">A reusable model for transforming a business analysis function, with agents across the whole analysis lifecycle.</p>
+            <div class="tags"><span class="tag">Operating model</span><span class="tag">Agentic AI</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>What it is</h4>
+          <p>A reusable way to set up and run a business analysis centre of excellence, built from what we learned on proposals so future projects do not start from scratch.</p>
+          <h4>What I did</h4>
+          <ul>
+            <li>Worked on the centre-of-excellence model and ways of working.</li>
+            <li>Building an agentic solution for the full business analysis lifecycle and the running of the centre itself, including demand management (see Agentic solutions).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Operating model|Regulated AI">
+        <summary>
+          <div>
+            <div class="top"><h3>AI-first operating model for a central bank</h3><span class="kind">Internal</span></div>
+            <p class="meta">Internal project</p>
+            <p class="teaser">How a central bank could organise itself around AI.</p>
+            <div class="tags"><span class="tag">Operating model</span><span class="tag">Regulated AI</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>What it is</h4>
+          <p>A model describing an AI operating model for a central bank.</p>
+          <h4>What I did</h4>
+          <ul>
+            <li>Worked on the model as part of a wider AI operating-model effort.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Merger integration|Operating model">
+        <summary>
+          <div>
+            <div class="top"><h3>Cards merger integration playbook</h3><span class="kind">Internal</span></div>
+            <p class="meta">Internal project</p>
+            <p class="teaser">A method for deciding what happens to each cards product when two firms merge.</p>
+            <div class="tags"><span class="tag">Merger integration</span><span class="tag">Operating model</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>What it is</h4>
+          <p>A post-merger integration playbook for cards portfolios: refine both product lists, assess the gaps, then decide product by product whether to adopt, migrate, combine, retire or rebuild.</p>
+          <h4>What I did</h4>
+          <ul>
+            <li>Worked on the playbook, then encoded the method in a nine-agent merger harmonisation system (see Agentic solutions).</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="demo">
+    <p class="kicker">Demo</p>
+    <h2>See it working</h2>
+    <p class="section-lede">Four of my builds in about a minute, running on synthetic data with the names changed. Jump to any build below.</p>
+    <div class="card demo">
+      <video id="demo-video" controls muted playsinline preload="metadata" poster="media/demo-poster.jpg">
+        <source src="media/demo.mp4" type="video/mp4">
+        <source src="media/demo.webm" type="video/webm">
+        <p>Your browser cannot play this video. <a href="media/demo.mp4">Download the demo (MP4)</a>.</p>
+      </video>
+    </div>
+    <div class="chapters" role="group" aria-label="Jump to a build">
+      <button type="button" data-t="2">Contact-centre AI platform<span>0:02</span></button>
+      <button type="button" data-t="21">Merger harmonisation<span>0:21</span></button>
+      <button type="button" data-t="32.5">Relationship-manager assistant<span>0:33</span></button>
+      <button type="button" data-t="49">Business analysis lifecycle agent<span>0:49</span></button>
+    </div>
+    <p class="demo-note">No sound. Screens come from working builds; firm names and branding are replaced.</p>
+  </section>
+
+  <section id="builds">
+    <p class="kicker">Hands on</p>
+    <h2>Agentic solutions</h2>
+    <p class="section-lede">I build working solutions myself, often with Claude and Claude Code, so requirements come from something that runs.</p>
+    <div class="builds">
+      <div class="card build" data-tags="Agentic AI|Human in the loop|Prototyping|Roadmap">
+        <div class="head"><h3>Agentic assistant for corporate relationship managers</h3><span class="kind demo">In progress</span></div>
+        <p>Corporate relationship managers lose time to research, meeting preparation and admin because client, portfolio, transaction and risk data sit in separate systems. I am building the solution end to end.</p>
+        <ul>
+          <li>Wrote the full product requirements: persona, the redesigned relationship-manager journey, hero capabilities, demo storyline, phasing, data architecture and human-control principles</li>
+          <li>Design: guardrails, then an orchestrator, workflow agents and shared utility agents over the data layer; retrieval (RAG) for documents and text-to-SQL for structured data</li>
+          <li>Responsible AI by design: every answer carries its evidence and lineage, actions go to an audit ledger, and there is a safe fallback path. AI finds, recommends and drafts; the relationship manager decides</li>
+          <li>Capabilities include a client 360 view, next-best actions, wallet and white-space analysis and the full meeting lifecycle, from a model of 9 domains, 71 capabilities and 206 features, phased from a first wave of 4 use cases</li>
+          <li>Building it myself, from the React front end to a local build and AWS deployment, on synthetic data</li>
+        </ul>
+        <div class="tags"><span class="tag">Orchestrator and workflow agents</span><span class="tag">RAG</span><span class="tag">Text-to-SQL</span><span class="tag">Evidence and lineage</span><span class="tag">Guardrails</span><span class="tag">PRD</span><span class="tag">AWS</span></div>
+      </div>
+      <div class="card build" data-tags="Agentic AI|Merger integration|Prototyping">
+        <div class="head"><h3>Merger harmonisation system</h3><span class="kind demo">Demo</span></div>
+        <p>When two financial services firms merge, every product needs a decision. A hub-and-spoke system of nine agents does the first pass.</p>
+        <ul>
+          <li>An orchestrator dispatches to portfolio refinement, attribute mapping, gap analysis, regulatory compliance, impact scoring, decision archetype, design-principles validation and playbook synthesis agents</li>
+          <li>Encodes a full method: three steps (refine, assess gaps, decide), five comparison dimensions (features and benefits, pricing and fees, eligibility and credit terms, service, controls and compliance), five archetypes (adopt, migrate, hybrid, decommission, rebuild) and five design principles</li>
+          <li>Configuration-driven: upload a firm's product documents and it detects the firm and runs the gap analysis across retail, wholesale and cards products</li>
+          <li>React, TypeScript, Tailwind, React Flow for the live hub-and-spoke view, Recharts, FastAPI and Claude</li>
+        </ul>
+        <div class="tags"><span class="tag">Hub-and-spoke agents</span><span class="tag">Methodology as code</span><span class="tag">Post-merger integration</span><span class="tag">React Flow</span><span class="tag">Claude</span></div>
+      </div>
+      <div class="card build" data-tags="Agentic AI|Human in the loop|Prototyping|Regulated AI">
+        <div class="head"><h3>Contact-centre AI platform</h3><span class="kind demo">Demo</span></div>
+        <p>A customer chat portal and a colleague console, built in Claude Code on top of an internal complaints-management solution and made market-agnostic so it works for firms in any market. Demoed to financial services firms.</p>
+        <ul>
+          <li>Six agents: a customer-facing chat agent with tool use and streaming, a triage agent, an orchestrator analysing chat, email and callback, a summarisation agent, a product supplier agent and an identity verification agent</li>
+          <li>Four-question triage routes each case to query, concern, complaint or supplier referral with its own reference ID, plus an auto-resolution flow</li>
+          <li>Guardrails: input validation, PII redaction and need-to-know role-based access for frontline and supervisor roles, on 1,500+ synthetic customers</li>
+          <li>FastAPI, Python, SQLite, React, Vite, Tailwind and Claude tool use with server-sent event streaming</li>
+        </ul>
+        <div class="tags"><span class="tag">Tool use</span><span class="tag">Streaming</span><span class="tag">Triage routing</span><span class="tag">PII redaction</span><span class="tag">Role-based access</span><span class="tag">Claude Code</span></div>
+      </div>
+      <div class="card build" data-tags="Agentic AI|Operating model">
+        <div class="head"><h3>Business analysis lifecycle agent</h3><span class="kind">Reusable solution</span></div>
+        <p>An agentic solution for the whole business analysis lifecycle and for running a business analysis centre of excellence, including demand management.</p>
+        <ul>
+          <li>Covers the analysis lifecycle end to end, not a single task</li>
+          <li>Built to be reused across future programmes</li>
+        </ul>
+        <div class="tags"><span class="tag">BA lifecycle</span><span class="tag">Demand management</span><span class="tag">Centre of excellence</span></div>
+      </div>
+      <div class="card build" data-tags="Human in the loop|Use-case discovery">
+        <div class="head"><h3>Project risk-assessment agent</h3><span class="kind live">In production</span></div>
+        <p>Drafts every yes-or-no answer and rationale across a 50+ question, five-section risk and impact assessment from the project's own documents; a person verifies before it is shared.</p>
+        <ul>
+          <li>Six hours down to about 30 minutes per project</li>
+          <li>100+ active project managers</li>
+        </ul>
+        <div class="tags"><span class="tag">Copilot Studio</span><span class="tag">Document-grounded drafting</span><span class="tag">Human review</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="earlier">
+    <p class="kicker">Before my current role</p>
+    <h2>Earlier AI work</h2>
+    <div class="builds">
+      <div class="card build">
+        <div class="head"><h3>Chatbot quality metrics at a GenAI start-up</h3><span class="kind">2024</span></div>
+        <p>Measuring answer quality for a GPT-based customer-support chatbot, before "evals" was a mainstream product skill.</p>
+        <ul>
+          <li>Replaced thumbs up and down with "That helped" and "Talk to a person", plus a five-point rating prompt</li>
+          <li>Defined CSAT, assumed and confirmed resolution rate (reading sentiment on affirmative replies) and escalation rate, with a trend dashboard design</li>
+          <li>Benchmarked four rival AI support bots hands-on</li>
+        </ul>
+        <div class="tags"><span class="tag">Chatbot evaluation</span><span class="tag">Resolution metrics</span><span class="tag">Competitive benchmarking</span></div>
+      </div>
+      <div class="card build">
+        <div class="head"><h3>Bilingual sentiment pipeline</h3><span class="kind">IIM Bangalore</span></div>
+        <p>Turning about 50,000 English and Hindi visitor reviews into customer-experience fixes for a large temple's management. I led all the technical work.</p>
+        <ul>
+          <li>Multi-stage cleaning, tokenisation and language detection</li>
+          <li>LLM-generated synthetic reviews to rebalance heavily skewed classes</li>
+          <li>Fine-tuned open-source Hugging Face transformer models for multi-class sentiment, feeding 10+ recommendations</li>
+        </ul>
+        <div class="tags"><span class="tag">Fine-tuning</span><span class="tag">Hugging Face</span><span class="tag">Synthetic data</span><span class="tag">Multilingual NLP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="two">
+      <div class="card list">
+        <h3>Toolkit</h3>
+        <ul>
+          <li>Agent design<small>Orchestrator and specialist agents, shared state and context compaction, rule-governed LLM classification, structured extraction, tool use, streaming, RAG, text-to-SQL</small></li>
+          <li>Trust and control<small>Human-in-the-loop approval, override capture with reasons, guardrails and PII redaction, role-based access, audit events and AI observability, evidence lineage, explainability requirements</small></li>
+          <li>Evaluation and economics<small>Controlled pilots against a control group, two-version tests, chatbot resolution metrics, LLM cost per interaction, capacity and concurrency modelling, value cases with payback</small></li>
+          <li>Models and deployment<small>Claude, Copilot Studio, open-weight models (Llama, Mistral, Falcon, Jais, Qwen), sovereign and in-country hosting, Hugging Face fine-tuning, AWS</small></li>
+          <li>Building and product<small>Claude Code, Python, FastAPI, TypeScript, React, Vite, Figma, Jira, Confluence, Excel</small></li>
+        </ul>
+      </div>
+      <div class="card list">
+        <h3>AI credentials and teaching</h3>
+        <ul>
+          <li>Claude Certified Associate, Foundations<small>Anthropic · use-case discovery, prompt engineering, tool integration, MCP and agentic workflows</small></li>
+          <li>Trainings on Copilot and building AI agents<small>Internal sessions for financial services and data and AI colleagues</small></li>
+          <li>Agentic AI series for financial services<small>LinkedIn, plus a prompt library for common tasks</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="shell">
+    <p class="kicker" style="color:#4fb3ff">Contact</p>
+    <h2>Let's talk</h2>
+    <p>Happy to talk about AI products in financial services.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:mishra.snehanshu1@gmail.com">mishra.snehanshu1@gmail.com</a>
+      <a class="btn btn-glass" href="https://www.linkedin.com/in/snehanshu-mishra/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-glass" href="https://github.com/snehanshu-mishra" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-glass" href="../index.html">Full portfolio</a>
+    </div>
+    <small>Firm names are withheld and figures are rounded. Pilot results come from the pilot group. Demo screens use synthetic data, with names changed.</small>
+  </div>
+</footer>
+
+<script>
+/* Live constellation behind the hero: drifting points, linked when close, drawn toward the cursor. */
+(function () {
+  var canvas = document.getElementById("hero-canvas");
+  var hero = document.getElementById("top");
+  if (!canvas || !canvas.getContext) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var ctx = canvas.getContext("2d");
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, pts = [], raf = null, running = true;
+  var mouse = { x: -9999, y: -9999 };
+  var LINK = 140, MOUSE_LINK = 180;
+
+  function size() {
+    W = canvas.offsetWidth; H = canvas.offsetHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function seed() {
+    size();
+    var n = Math.max(28, Math.min(80, Math.round((W * H) / 16000)));
+    pts = [];
+    for (var i = 0; i < n; i++) {
+      pts.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.4 + 0.6, a: Math.random() * 0.45 + 0.35
+      });
+    }
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    var i, j, p, q, dx, dy, d;
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      dx = mouse.x - p.x; dy = mouse.y - p.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < MOUSE_LINK && d > 1) { p.vx += dx / d * 0.006; p.vy += dy / d * 0.006; }
+      p.vx *= 0.995; p.vy *= 0.995;
+      var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+      if (sp < 0.08) { p.vx += (Math.random() - 0.5) * 0.04; p.vy += (Math.random() - 0.5) * 0.04; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+    }
+    ctx.lineWidth = 0.7;
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      for (j = i + 1; j < pts.length; j++) {
+        q = pts[j]; dx = p.x - q.x; dy = p.y - q.y;
+        if (Math.abs(dx) > LINK || Math.abs(dy) > LINK) continue;
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d < LINK) {
+          ctx.strokeStyle = "rgba(120,190,255," + ((1 - d / LINK) * 0.32).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < MOUSE_LINK) {
+        ctx.strokeStyle = "rgba(150,210,255," + ((1 - d / MOUSE_LINK) * 0.45).toFixed(3) + ")";
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      ctx.fillStyle = "rgba(180,220,255," + p.a + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    raf = running ? requestAnimationFrame(frame) : null;
+  }
+  function start() { if (!raf) { running = true; raf = requestAnimationFrame(frame); } }
+  function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+
+  hero.addEventListener("pointermove", function (e) {
+    var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  hero.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+
+  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(seed, 150); });
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }).observe(hero);
+  }
+  seed(); start();
+})();
+</script>
+
+<script>
+/* Demo chapters: jump to a build and mark the chapter that is playing. */
+(function () {
+  var v = document.getElementById("demo-video"); if (!v) return;
+  var btns = [].slice.call(document.querySelectorAll(".chapters button"));
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = parseFloat(b.getAttribute("data-t")) || 0;
+      try { v.currentTime = t; } catch (e) {}
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+  v.addEventListener("timeupdate", function () {
+    var cur = -1;
+    btns.forEach(function (b, i) { if (v.currentTime + 0.2 >= parseFloat(b.getAttribute("data-t"))) cur = i; });
+    btns.forEach(function (b, i) { b.setAttribute("aria-pressed", i === cur ? "true" : "false"); });
+  });
+})();
+</script>
+</body>
+</html>
