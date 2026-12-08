@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Portfolio · Snehanshu Mishra</title>
+<meta name="description" content="Agentic AI products in regulated financial services: deciding what AI may do, testing it before scaling, the engagements shaped and the agentic solutions built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #05203c;
+    --blue: #0770e3;
+    --blue-dark: #0062cc;
+    --sky: #e8f2fe;
+    --lavender-2: #f5f2fb;
+    --purple: #6b5da3;
+    --green: #1f8a5b;
+    --green-soft: #e7f5ee;
+    --amber: #a8641c;
+    --amber-soft: #fbf1e4;
+    --red: #b42318;
+    --red-soft: #fdecea;
+    --ink: #111236;
+    --body: #26324a;
+    --muted: #6b7688;
+    --line: #dde2ea;
+    --page: #f3f4f8;
+    --surface: #ffffff;
+    --shadow: 0 4px 14px rgba(5, 32, 60, 0.06);
+    --shadow-hover: 0 18px 42px rgba(28, 44, 63, 0.14);
+    --radius: 14px;
+    --shell: min(1080px, calc(100vw - 40px));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eef1f7;
+      --body: #c9d1de;
+      --muted: #93a0b4;
+      --line: #22364f;
+      --page: #071628;
+      --surface: #0c2138;
+      --sky: #0f2c4c;
+      --lavender-2: #1b2440;
+      --purple: #b7a9ef;
+      --blue: #3d8ff0;
+      --blue-dark: #2a7fe6;
+      --green: #5fcf9a;
+      --green-soft: #0f2e25;
+      --amber: #e7a85c;
+      --amber-soft: #33240f;
+      --red: #f29b93;
+      --red-soft: #3a1717;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--page); }
+  body {
+    margin: 0; min-width: 320px;
+    color: var(--ink); background: var(--page);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; }
+  .shell { width: var(--shell); margin-inline: auto; position: relative; z-index: 2; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; overflow: hidden; color: #fff;
+    background:
+      radial-gradient(ellipse 80% 50% at 72% 8%, rgba(7, 112, 227, 0.28), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 20% 85%, rgba(0, 60, 140, 0.18), transparent 55%),
+      linear-gradient(180deg, #05203c 0%, #041a30 100%);
+    padding-bottom: 44px;
+  }
+  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0.6; }
+  .hero::after {
+    content: ""; position: absolute; inset: auto -8vw -140px auto;
+    width: 520px; height: 520px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 52px rgba(255, 255, 255, 0.025), 0 0 0 104px rgba(255, 255, 255, 0.018);
+    pointer-events: none;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 60px; }
+  .brand { color: #fff; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 14px; height: 14px; opacity: 0.7; }
+  .topnav { display: flex; gap: 4px; }
+  .topnav a { color: #c3d2e4; font-size: 12.5px; font-weight: 550; padding: 6px 11px; border-radius: 999px; transition: background 160ms ease, color 160ms ease; }
+  .topnav a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; text-decoration: none; }
+  @media (max-width: 760px) { .topnav { display: none; } }
+
+  .hero-copy { padding-top: 48px; max-width: 720px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06);
+    color: #cfe0f5; font-size: 10.5px; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4fb3ff; box-shadow: 0 0 0 4px rgba(79, 179, 255, 0.18); }
+  .hero h1 { margin: 18px 0 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.035em; font-weight: 700; }
+  .hero-copy p { margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #b5c6da; max-width: 640px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background 160ms ease, transform 160ms ease, border-color 160ms ease; border: 0; cursor: pointer; }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-primary { background: #0770e3; color: #fff; }
+  .btn-primary:hover { background: #0062cc; }
+  .btn-glass { border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: #eaf1f9; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 40px; }
+  .stat { padding: 14px 16px 13px; border-radius: var(--radius); border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .stat b { display: block; font-size: 21px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .stat span { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: #a9bbd0; }
+  @media (max-width: 820px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .hero-copy > *, .stats { opacity: 0; animation: fadeUp 0.5s ease forwards; }
+  .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.35s; }
+  .stats { animation-delay: 0.45s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-copy > *, .stats { opacity: 1; animation: none; }
+    .btn:hover, .card:hover { transform: none; }
+  }
+
+  .tag {
+    flex: 0 0 auto;
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 11px; font-weight: 600; line-height: 1.4;
+    background: var(--lavender-2); color: var(--purple);
+    white-space: nowrap;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+  .kind {
+    display: inline-block; padding: 3px 9px; border-radius: 999px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--sky); color: var(--blue); white-space: nowrap;
+  }
+  .kind.live { background: var(--green-soft); color: var(--green); }
+  .kind.demo { background: var(--amber-soft); color: var(--amber); }
+
+  /* ── Sections ── */
+  main { padding: 8px 0 24px; }
+  section { padding: 44px 0 4px; }
+  section[hidden] { display: none; }
+  .kicker { margin: 0 0 4px; font-size: 10.5px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+  h2 { margin: 0 0 6px; font-size: clamp(19px, 1.9vw, 23px); letter-spacing: -0.025em; font-weight: 700; }
+  .section-lede { margin: 0 0 18px; font-size: 14px; color: var(--muted); max-width: 680px; }
+
+  .card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transition: box-shadow 200ms ease, transform 200ms ease; }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  [data-tags][hidden] { display: none !important; }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .principle { padding: 18px 16px; }
+  .principle .n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sky); color: var(--blue); font-size: 12px; font-weight: 700; }
+  .principle h3 { margin: 12px 0 6px; font-size: 13.5px; font-weight: 650; letter-spacing: -0.01em; }
+  .principle p { margin: 0; font-size: 12.5px; color: var(--body); line-height: 1.55; }
+  @media (max-width: 960px) { .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .principles { grid-template-columns: 1fr; } }
+
+  /* case */
+  .case { padding: 24px 26px; margin-bottom: 14px; }
+  .case-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .case h3 { margin: 0; font-size: 17px; letter-spacing: -0.015em; font-weight: 650; }
+  .meta { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .case h4, .eng-body h4, .build h4 { margin: 20px 0 8px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--purple); font-weight: 650; }
+  .build h4 { margin: 16px 0 8px; }
+  .case p, .case li, .eng-body p, .eng-body li { color: var(--body); font-size: 14px; line-height: 1.6; }
+  .case p, .eng-body p { margin: 0; }
+  .case ul, .eng-body ul { margin: 0; padding-left: 18px; }
+  .case li, .eng-body li { margin: 5px 0; }
+  @media (max-width: 560px) { .case { padding: 22px 20px; } }
+
+  /* flow diagram */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; margin-top: 4px; }
+  .step { flex: 1 1 0; min-width: 120px; padding: 12px 12px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
+  .step b { display: block; font-size: 12.5px; font-weight: 650; color: var(--ink); }
+  .step span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .step.human { background: var(--green-soft); border-color: transparent; }
+  .step.human b { color: var(--green); }
+  .step.ai { background: var(--sky); border-color: transparent; }
+  .step.ai b { color: var(--blue); }
+  .flow.sm .step { min-width: 96px; padding: 9px 10px; }
+  .flow.sm .step b { font-size: 12px; }
+  .arrow { display: flex; align-items: center; justify-content: center; width: 22px; color: var(--muted); font-size: 14px; flex: 0 0 22px; }
+  @media (max-width: 760px) {
+    .flow { flex-direction: column; }
+    .arrow { width: auto; height: 18px; flex-basis: 18px; transform: rotate(90deg); }
+  }
+
+  /* may / may not */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel { padding: 14px 16px; border-radius: 10px; }
+  .panel h5 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+  .panel ul { margin: 0; padding-left: 16px; }
+  .panel li { font-size: 13.5px; margin: 4px 0; }
+  .panel.ai { background: var(--sky); }
+  .panel.ai h5 { color: var(--blue); }
+  .panel.human { background: var(--green-soft); }
+  .panel.human h5 { color: var(--green); }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+
+  /* tests */
+  .tests { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .test { padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
+  .test .tlabel { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--lavender-2); color: var(--purple); }
+  .test h5 { margin: 10px 0 6px; font-size: 14px; font-weight: 650; }
+  .test p { font-size: 13.5px !important; }
+  .test .result { margin-top: 10px !important; padding: 9px 12px; border-radius: 8px; background: var(--sky); font-size: 13px !important; }
+  .test .result b { color: var(--blue); font-weight: 650; }
+  @media (max-width: 640px) { .tests { grid-template-columns: 1fr; } }
+
+  .outcome { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; padding: 12px 16px; border-radius: 10px; background: var(--sky); color: var(--body); font-size: 14px; }
+  .outcome b { color: var(--blue); white-space: nowrap; font-weight: 650; }
+  @media (max-width: 560px) { .outcome { flex-direction: column; gap: 4px; } }
+  .note { margin-top: 10px !important; font-size: 12.5px !important; color: var(--muted) !important; font-style: italic; }
+
+  /* scoring bars */
+  .score { display: grid; gap: 8px; margin-top: 14px; }
+  .bar { display: grid; grid-template-columns: 230px 1fr 44px; align-items: center; gap: 12px; font-size: 13px; color: var(--body); }
+  .bar .track { height: 8px; border-radius: 999px; background: var(--page); border: 1px solid var(--line); overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 999px; background: var(--blue); }
+  .bar.top .fill { background: var(--green); }
+  .bar b { font-weight: 650; font-size: 12.5px; text-align: right; color: var(--ink); }
+  @media (max-width: 600px) { .bar { grid-template-columns: 1fr 40px; } .bar .track { grid-column: 1 / -1; order: 3; } }
+
+  /* ── Diagram kit ── */
+  .dg { margin-top: 6px; }
+  .dg-cap { margin: 8px 0 0 !important; font-size: 12px !important; color: var(--muted) !important; line-height: 1.5 !important; }
+  .who { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 5px; font-size: 9.5px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px; font-style: normal; }
+  .who.ai { background: var(--sky); color: var(--blue); }
+  .who.p { background: var(--green-soft); color: var(--green); }
+
+  /* as-is → to-be */
+  .ab { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); align-items: stretch; }
+  .ab-col { border-radius: 12px; padding: 12px 12px 12px; display: flex; flex-direction: column; }
+  .ab-col.asis { background: var(--amber-soft); }
+  .ab-col.tobe { background: var(--green-soft); }
+  .ab-col h5 { margin: 0 0 9px; font-size: 10.5px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ab-col.asis h5 { color: var(--amber); }
+  .ab-col.tobe h5 { color: var(--green); }
+  .dg .ab-col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; flex: 1; align-content: start; }
+  .dg .ab-col li { margin: 0; padding: 7px 10px; background: var(--surface); border-radius: 8px; font-size: 12.5px; line-height: 1.4; color: var(--body); }
+  .ab-metric { margin-top: 9px; display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--body); line-height: 1.35; }
+  .ab-metric b { font-size: 17px; font-weight: 750; letter-spacing: -0.02em; white-space: nowrap; }
+  .asis .ab-metric b { color: var(--amber); }
+  .tobe .ab-metric b { color: var(--green); }
+  .ab-mid { display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  .ab-mid svg { width: 16px; height: 16px; }
+  @media (max-width: 640px) { .ab { grid-template-columns: 1fr; } .ab-mid { height: 26px; transform: rotate(90deg); } }
+
+  /* funnel */
+  .funnel { display: grid; gap: 5px; justify-items: center; }
+  .fn { width: var(--w, 100%); max-width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 10px; background: var(--sky); }
+  .fn b { font-size: 17px; font-weight: 750; color: var(--blue); min-width: 30px; letter-spacing: -0.02em; }
+  .fn span { font-size: 12.5px; color: var(--body); line-height: 1.4; }
+  .fn.last { background: var(--green-soft); }
+  .fn.last b { color: var(--green); }
+  @media (max-width: 560px) { .fn { width: 100%; } }
+
+  /* layered architecture */
+  .layers { display: grid; gap: 6px; }
+  .ly { position: relative; display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--page); border: 1px solid var(--line); }
+  .ly > b { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); font-weight: 750; line-height: 1.3; }
+  .nodes { display: flex; flex-wrap: wrap; gap: 5px; }
+  .node { padding: 4px 9px; border-radius: 7px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 550; color: var(--ink); line-height: 1.35; }
+  .node.core { background: var(--blue); border-color: transparent; color: #fff; }
+  .ly.guard { background: var(--amber-soft); border-color: transparent; }
+  .ly.guard > b { color: var(--amber); }
+  .ly.human { background: var(--green-soft); border-color: transparent; }
+  .ly.human > b { color: var(--green); }
+  .ly.ai { background: var(--sky); border-color: transparent; }
+  .ly.ai > b { color: var(--blue); }
+  @media (max-width: 520px) { .ly { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* hub and spoke */
+  .hub { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .hub svg.spokes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; color: var(--line); }
+  .hub > div { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; padding: 6px 8px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); font-size: 11.5px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .hub > .core { grid-column: 2; grid-row: 2; background: var(--blue); border-color: transparent; color: #fff; font-weight: 700; flex-direction: column; }
+  .hub > .core small { display: block; font-size: 10px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+
+  /* routing */
+  .route { display: grid; grid-template-columns: minmax(0, 0.9fr) 26px minmax(0, 1.1fr); align-items: center; }
+  .route .src { padding: 12px; border-radius: 10px; background: var(--sky); text-align: center; }
+  .route .src b { display: block; font-size: 12.5px; color: var(--blue); }
+  .route .src span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .route .to { display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  .route .to svg { width: 16px; height: 16px; }
+  .outs { display: grid; gap: 5px; border-left: 2px solid var(--line); padding-left: 12px; }
+  .outs > div { position: relative; padding: 6px 10px; border-radius: 8px; background: var(--page); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink); }
+  .outs > div::before { content: ""; position: absolute; left: -14px; top: 50%; width: 12px; border-top: 2px solid var(--line); }
+  .outs > div small { font-weight: 500; color: var(--muted); }
+  .outs > div.hot { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+  @media (max-width: 520px) { .route { grid-template-columns: 1fr; gap: 8px; } .route .to { transform: rotate(90deg); height: 20px; } }
+
+  /* chain */
+  .chain { display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; counter-reset: c; }
+  .chain > span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; border-radius: 999px; background: var(--lavender-2); color: var(--purple); font-size: 12px; font-weight: 600; line-height: 1.3; }
+  .chain > span::before { counter-increment: c; content: counter(c); flex: 0 0 auto; width: 17px; height: 17px; border-radius: 50%; background: var(--surface); font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .chain > i { color: var(--muted); font-style: normal; font-size: 12px; }
+  .chain > span.loop { background: transparent; border: 1px dashed var(--line); color: var(--muted); padding-left: 10px; }
+  .chain > span.loop::before { content: none; }
+  .chain.next > span { background: var(--sky); color: var(--blue); }
+  .chain.v { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .chain.v > i { display: none; }
+
+  /* stages */
+  .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stage { padding: 12px; border-radius: 10px; background: var(--page); border: 1px solid var(--line); }
+  .stage .ix { font-size: 10px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .stage b { display: block; margin-top: 3px; font-size: 13px; color: var(--ink); }
+  .stage .crew { display: flex; gap: 4px; margin-top: 9px; }
+  .ico { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .ico svg { width: 14px; height: 14px; }
+  .ico.p { background: var(--green-soft); color: var(--green); }
+  .ico.a { background: var(--sky); color: var(--blue); }
+  .stage.end { background: var(--sky); border-color: transparent; }
+  @media (max-width: 640px) { .stages { grid-template-columns: 1fr; } }
+
+  /* in-country boundary */
+  .boundary { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 12px; align-items: center; }
+  .zone { border: 2px dashed var(--green); border-radius: 14px; padding: 12px; }
+  .zone > .zl { display: block; margin-bottom: 8px; font-size: 10.5px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green); }
+  .tiers { display: grid; gap: 6px; }
+  .tier { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; color: var(--ink); font-weight: 550; line-height: 1.35; }
+  .tier em { font-style: normal; font-size: 10px; font-weight: 750; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .tier em.amber { background: var(--amber-soft); color: var(--amber); }
+  .offshore { text-align: center; padding: 14px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--page); font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .offshore b { display: block; color: var(--ink); font-size: 12.5px; margin: 6px 0 2px; }
+  .offshore .x { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--red-soft); color: var(--red); align-items: center; justify-content: center; }
+  .offshore .x svg { width: 14px; height: 14px; }
+  @media (max-width: 640px) { .boundary { grid-template-columns: 1fr; } }
+
+  /* stacked bar */
+  .stack { display: flex; height: 36px; border-radius: 9px; overflow: hidden; gap: 2px; }
+  .stack > div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 750; }
+  .stack-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .stack-key > div { padding-left: 12px; border-left: 3px solid; font-size: 12.5px; color: var(--body); line-height: 1.45; }
+  .stack-key b { display: block; color: var(--ink); font-size: 12.5px; }
+  @media (max-width: 640px) { .stack-key { grid-template-columns: 1fr; } }
+
+  /* chips row with label */
+  .chiprow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .chiprow > b { font-size: 10px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .chiprow > span { padding: 4px 10px; border-radius: 999px; background: var(--page); border: 1px solid var(--line); font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .chiprow.arch > span { background: var(--sky); border-color: transparent; color: var(--blue); }
+  .band { margin-top: 8px; padding: 7px 12px; border-radius: 8px; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 650; text-align: center; }
+
+  /* mini stats */
+  .ministats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .ministats > div { padding: 9px 8px; border-radius: 9px; background: var(--page); border: 1px solid var(--line); text-align: center; }
+  .ministats b { display: block; font-size: 18px; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); line-height: 1.1; }
+  .ministats span { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+
+  /* A/B */
+  .ab-test { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .ab-test > div { padding: 9px 10px; border-radius: 8px; font-size: 12.5px; line-height: 1.4; display: flex; gap: 8px; align-items: flex-start; }
+  .ab-test .win { background: var(--green-soft); color: var(--green); }
+  .ab-test .lose { background: var(--page); color: var(--muted); border: 1px solid var(--line); }
+  .ab-test b { display: block; font-size: 12.5px; }
+  .ab-test svg { width: 14px; height: 14px; flex: 0 0 14px; margin-top: 2px; }
+
+  /* engagements (expandable case studies) */
+  .engs { display: grid; gap: 10px; }
+  .eng { overflow: hidden; }
+  .eng:hover { transform: none; }
+  .eng summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: start; padding: 18px 22px; }
+  .eng summary::-webkit-details-marker { display: none; }
+  .eng summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: var(--radius); }
+  .eng .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .eng h3 { margin: 0; font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
+  .eng .teaser { margin: 6px 0 0; font-size: 13.5px; color: var(--body); }
+  .eng .tags { margin-top: 10px; }
+  .chev { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); transition: transform 200ms ease, background 160ms ease; margin-top: 2px; }
+  .chev svg { width: 14px; height: 14px; }
+  .eng summary:hover .chev { background: var(--sky); color: var(--blue); }
+  .eng[open] .chev { transform: rotate(180deg); background: var(--sky); color: var(--blue); }
+  .eng-body { padding: 0 22px 22px; border-top: 1px solid var(--line); margin: 0 22px; padding-left: 0; padding-right: 0; }
+  .eng-body h4:first-child { margin-top: 16px; }
+  @media (max-width: 560px) { .eng summary { padding: 16px 18px; } .eng-body { margin: 0 18px; } }
+
+  /* builds */
+  .builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .build { padding: 20px 22px; min-width: 0; }
+  .build .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .build h3 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+  .build p { margin: 8px 0 0; font-size: 13px; color: var(--body); line-height: 1.55; }
+  .build ul { margin: 8px 0 0; padding-left: 16px; }
+  .build li { font-size: 13px; color: var(--body); margin: 3px 0; }
+  .build.wide { grid-column: 1 / -1; }
+  @media (max-width: 760px) { .builds { grid-template-columns: 1fr; } }
+
+  /* toolkit */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .list { padding: 8px 24px 12px; }
+  .list h3 { margin: 14px 0 4px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--purple); font-weight: 650; }
+  .list ul { list-style: none; padding: 0; margin: 0; }
+  .list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+  .list li:last-child { border-bottom: 0; }
+  .list li small { display: block; margin-top: 2px; font-weight: 450; color: var(--muted); font-size: 12px; }
+  @media (max-width: 680px) { .two { grid-template-columns: 1fr; } }
+
+  /* ── Demo, shared on request: the teaser plays in full, the request bar sits under it ── */
+  .gate { overflow: hidden; padding: 0; background: #081228; }
+  .gate:hover { transform: none; }
+  .gate video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #081228; }
+  .gate-bar { padding: 16px 20px 12px; color: #fff; background: linear-gradient(180deg, #0a2142 0%, #071a33 100%); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .gate-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 22px; align-items: center; }
+  .gate-copy { display: flex; gap: 12px; align-items: flex-start; }
+  .gate-copy .lock { flex: 0 0 34px; display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); }
+  .gate-copy .lock svg { width: 16px; height: 16px; }
+  .gate-copy h3 { margin: 0 0 2px; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .gate-copy p { margin: 0; font-size: 13px; line-height: 1.5; color: #c7d5e8; max-width: 440px; }
+  .gate-form { display: flex; gap: 8px; align-items: center; }
+  .gate-form input[type="email"], .gate-form input[type="text"] { width: 200px; padding: 9px 13px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.96); color: #111236; font: inherit; font-size: 13.5px; }
+  .gate-form input[type="text"] { width: 160px; }
+  .gate-form input:focus { outline: 2px solid #4fb3ff; outline-offset: 1px; }
+  .gate-form .btn { justify-content: center; padding: 9px 18px; font-size: 13.5px; white-space: nowrap; }
+  .gate-form .btn[disabled] { opacity: 0.7; cursor: progress; transform: none; }
+  .gate-msg { grid-column: 1 / -1; margin: 0; min-height: 16px; font-size: 12.5px; color: #ffd39a; text-align: right; }
+  .gate-msg a { color: #9fd0ff; text-decoration: underline; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .gate-done { display: flex; gap: 12px; align-items: center; padding: 4px 0 6px; }
+  .gate-done .tick { flex: 0 0 34px; display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center; background: #1f8a5b; }
+  .gate-done .tick svg { width: 18px; height: 18px; }
+  .gate-done h3 { margin: 0; font-size: 15.5px; } .gate-done p { margin: 2px 0 0; font-size: 13px; color: #c7d5e8; }
+  @media (max-width: 920px) { .gate-box { grid-template-columns: 1fr; } .gate-form { flex-wrap: wrap; } .gate-form input[type="email"], .gate-form input[type="text"] { flex: 1 1 180px; width: auto; } .gate-msg { text-align: left; } }
+  @media (max-width: 520px) { .gate-form .btn { flex: 1 1 100%; } }
+  .demo-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .demo-list li { font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .demo-list li span { color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .demo-note { margin: 10px 2px 0; font-size: 12px; color: var(--muted); }
+
+  footer { margin-top: 56px; color: #c3d2e4; background: linear-gradient(180deg, #05203c 0%, #041a30 100%); padding: 44px 0 48px; }
+  footer h2 { color: #fff; margin-bottom: 6px; }
+  footer p { margin: 0; font-size: 14px; }
+  footer .cta { margin-top: 18px; }
+  footer small { display: block; margin-top: 24px; font-size: 11.5px; color: #8ea3bd; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-person" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2.5 14.5c0-3.1 2.5-5.3 5.5-5.3s5.5 2.2 5.5 5.3z" fill="currentColor"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 16 16"><rect x="2.5" y="4.5" width="11" height="9" rx="2.5" fill="currentColor"/><circle cx="6" cy="9" r="1.2" fill="#fff"/><circle cx="10" cy="9" r="1.2" fill="#fff"/><path d="M8 1.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="hero" id="top">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="shell">
+    <div class="topbar">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Snehanshu Mishra</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#approach">Approach</a>
+        <a href="#assistant">Case study</a>
+        <a href="#choosing">Use cases</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#demo">Demo</a>
+        <a href="#builds">Agentic solutions</a>
+        <a href="#earlier">Earlier</a>
+        <a href="#toolkit">Toolkit</a>
+      </nav>
+    </div>
+
+    <div class="hero-copy">
+      <span class="eyebrow">AI Portfolio · Financial Services</span>
+      <h1>Agentic AI that people trust enough to use on live customer calls.</h1>
+      <p>Product management for AI in regulated financial services, where AI meets accountability: deciding what an agent may do on its own and what a person must approve, testing that line with real users before scaling, and building working agents first-hand so every ask of engineering starts from something that runs.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#assistant">See the case study</a>
+        <a class="btn btn-glass" href="../index.html">Full portfolio</a>
+        <a class="btn btn-glass" href="https://www.linkedin.com/in/snehanshu-mishra/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>50%+</b><span>less after-call work against a control group, in pilot</span></div>
+      <div class="stat"><b>2</b><span>controlled tests with live users before scaling an AI feature</span></div>
+      <div class="stat"><b>12</b><span>agentic AI use cases prioritised with leadership on value and risk</span></div>
+      <div class="stat"><b>5</b><span>agentic solutions built or in progress</span></div>
+    </div>
+  </div>
+</header>
+
+
+<main class="shell">
+
+  <section id="approach">
+    <p class="kicker">Approach</p>
+    <h2>When is an AI feature ready to ship?</h2>
+    <p class="section-lede">No model is 100% accurate, so readiness is judged feature by feature against five conditions, agreed before anything is built.</p>
+    <div class="principles">
+      <div class="card principle"><span class="n">1</span><h3>Agree "good enough" first</h3><p>Decide up front what the AI may do (suggest) and may not do (act), and what accuracy that role needs.</p></div>
+      <div class="card principle"><span class="n">2</span><h3>Prove it before release</h3><p>Meet that bar in testing with real users and real cases before the feature goes live.</p></div>
+      <div class="card principle"><span class="n">3</span><h3>A person stays accountable</h3><p>Anything that affects a customer, directly or indirectly, is approved by a person. AI cannot be held accountable; its user can.</p></div>
+      <div class="card principle"><span class="n">4</span><h3>Log every answer and override</h3><p>Each AI output and each human correction is stored against the case, so decisions can be audited later.</p></div>
+      <div class="card principle"><span class="n">5</span><h3>Watch the override rate</h3><p>How often people overrule the AI is the first signal that quality is slipping, and it feeds the next release.</p></div>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <p class="kicker">Case study</p>
+    <h2>Agentic AI assistant for complaint calls</h2>
+    <p class="section-lede">A large UK financial services firm · Product Manager · 2026</p>
+
+    <article class="card case" data-tags="Agentic AI|Human in the loop|Regulated AI|Value case|Prototyping|Payments">
+      <div class="case-head"><span class="kind live">Live in production</span></div>
+
+      <h4>The problem</h4>
+      <p>Telephone is the main channel for complaints, and a complaint call runs about half an hour. Misfiling a complaint is a regulatory and customer-harm risk, so speed could not come at the cost of control.</p>
+
+      <h4>Before and after</h4>
+      <div class="dg ab">
+        <div class="ab-col asis">
+          <h5>As-is</h5>
+          <ol>
+            <li>Colleague takes notes by hand through a call of about 30 minutes</li>
+            <li>Categorises the issue against FCA definitions after the call</li>
+            <li>Starts any agreed payment manually</li>
+          </ol>
+          <div class="ab-metric"><b>Manual</b><span>slow after-call work, with misfiling risk</span></div>
+        </div>
+        <div class="ab-mid" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+        <div class="ab-col tobe">
+          <h5>To-be</h5>
+          <ol>
+            <li><em class="who ai">AI</em>Listens to the live call and classifies the issue</li>
+            <li><em class="who ai">AI</em>Drafts the summary and pre-fills any agreed payment</li>
+            <li><em class="who p">Person</em>Colleague reviews, edits and approves every output</li>
+            <li><em class="who ai">AI</em>Logs each answer and override as an audit event</li>
+          </ol>
+          <div class="ab-metric"><b>50%+</b><span>less after-call work against the control group</span></div>
+        </div>
+      </div>
+
+      <h4>How the assistant works</h4>
+      <div class="flow" role="list">
+        <div class="step" role="listitem"><b>Live call</b><span>Streaming transcript, processed while the call is still in progress</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step ai" role="listitem"><b>Orchestrator</b><span>Coordinates the agents through a shared state store, with a compaction agent keeping context lean</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step ai" role="listitem"><b>Specialist agents</b><span>Intent, product, summary, categorisation, rules, case summary, payment detection</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step human" role="listitem"><b>Colleague reviews</b><span>Accepts or overrides every output, with a reason when overruling a high-risk decision</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step" role="listitem"><b>Audit events</b><span>Every AI response and override logged against the session and case</span></div>
+      </div>
+      <p class="note">Architecture: the solution architects. Product: requirements, triage and payment logic, prototypes and the release.</p>
+
+      <h4>Inside the two highest-risk agents</h4>
+      <div class="tests">
+        <div class="test">
+          <span class="tlabel">Rule-governed LLM triage</span>
+          <h5>Query, concern or complaint?</h5>
+          <div class="dg chain v">
+            <span>Is the customer dissatisfied?</span><i>→</i>
+            <span>About the firm's own product or service?</span><i>→</i>
+            <span>Has the customer lost money?</span><i>→</i>
+            <span>If not, more than minor distress?</span>
+          </div>
+          <div class="chiprow"><b>Fixed rules decide</b><span>Query</span><span>Concern</span><span>Complaint</span></div>
+          <p class="dg-cap">Sentiment answers the first question. A complaint goes to a level-two colleague with a case ID for audit.</p>
+        </div>
+        <div class="test">
+          <span class="tlabel">Payment detection engine</span>
+          <h5>What did we promise the customer?</h5>
+          <div class="dg layers">
+            <div class="ly ai"><b>Reads</b><div class="nodes"><span class="node">Live transcript</span></div></div>
+            <div class="ly ai"><b>Extracts</b><div class="nodes"><span class="node">Refund for the firm's error</span><span class="node">Goodwill gesture</span><span class="node">Compensation for loss</span></div></div>
+            <div class="ly"><b>Pre-fills</b><div class="nodes"><span class="node">Recommendation only</span><span class="node">Account details from system integrations</span></div></div>
+            <div class="ly human"><b>Person</b><div class="nodes"><span class="node">Colleague authorises every payment</span></div></div>
+          </div>
+          <p class="dg-cap">Downstream systems process the payment only after sign-off.</p>
+        </div>
+      </div>
+
+      <h4>What the AI may do, and what a person decides</h4>
+      <div class="split">
+        <div class="panel ai">
+          <h5>The AI suggests</h5>
+          <ul>
+            <li>A query, concern or complaint classification, through a rule-governed LLM triage step</li>
+            <li>A call summary the colleague can edit</li>
+            <li>A pre-filled payment recommendation taken from what was agreed on the call</li>
+          </ul>
+        </div>
+        <div class="panel human">
+          <h5>A person decides</h5>
+          <ul>
+            <li>Every payment. Account details come from system integrations, never from the model</li>
+            <li>Whether the classification and summary are right before anything is submitted</li>
+            <li>Why they overrode a high-risk AI decision, which is captured as a reason</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Testing with users before scaling</h4>
+      <div class="tests">
+        <div class="test">
+          <span class="tlabel">Test 1 · Pilot vs control</span>
+          <h5>Does it actually save time?</h5>
+          <p>A pilot group used the assistant on live complaint calls while a control group on the same queues worked as before.</p>
+          <p class="result"><b>Result.</b> After-call work fell by more than half against the control group.</p>
+        </div>
+        <div class="test">
+          <span class="tlabel">Test 2 · Two versions</span>
+          <h5>Can the AI submit on its own?</h5>
+          <p>Ten colleagues per group, for a week.</p>
+          <div class="ab-test">
+            <div class="win"><svg><use href="#i-check"/></svg><span><b>Review, then submit</b>Colleague checks the AI's capture first</span></div>
+            <div class="lose"><svg><use href="#i-x"/></svg><span><b>Auto-submit</b>AI submits when the call ends</span></div>
+          </div>
+          <p class="result"><b>Result.</b> Colleagues did not trust the AI to submit alone. Leadership was advised to keep a person in the loop, and the auto-submit plan was dropped.</p>
+        </div>
+      </div>
+
+      <h4>Sizing it for real-time load</h4>
+      <div class="flow sm" role="list">
+        <div class="step" role="listitem"><b>18 months</b><span>of hourly call data</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step" role="listitem"><b>Handle time</b><span>roll-up per call</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step" role="listitem"><b>Throughput</b><span>per colleague, ceiling for next release</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step" role="listitem"><b>Scenarios</b><span>demand, concurrency and staffing, up to a mass-incident peak</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step ai" role="listitem"><b>Agent load</b><span>simultaneous live calls to keep up with</span></div>
+      </div>
+      <p class="dg-cap">An Excel capacity model, built first-hand.</p>
+
+      <h4>Making it observable, controlled and governed</h4>
+      <p>45 requirements across six functions, scoped in six to eight weeks for the next release.</p>
+      <div class="dg">
+        <div class="stack" role="img" aria-label="45 requirements: 20 observability, 10 payment controls, 15 governance and non-functional">
+          <div style="flex:20;background:#0770e3">20</div>
+          <div style="flex:10;background:#6b5da3">10</div>
+          <div style="flex:15;background:#1f8a5b">15</div>
+        </div>
+        <div class="stack-key">
+          <div style="border-color:#0770e3"><b>AI observability</b>Every response and override logged as an audit event. Of four architecture options, the architects chose event-driven telemetry. Capture is live; dashboards are in build.</div>
+          <div style="border-color:#6b5da3"><b>Payment controls</b>Refunds, goodwill and redress in AI-assisted journeys move only after a colleague signs off.</div>
+          <div style="border-color:#1f8a5b"><b>Governance and non-functional</b>Decision traceability, evidence lineage, explainability, resilience, security, monitoring and exception handling.</div>
+        </div>
+      </div>
+
+      <h4>Beyond the first release</h4>
+      <ul>
+        <li>Figma prototypes of the colleague and customer journeys came before any code, including an in-app chat concept where an LLM tries to resolve the issue and hands over to a person when it cannot. Stakeholders wrote user stories from them.</li>
+        <li>10 pilot super-users were shadowed on live calls and interviewed afterwards. Their feedback became a fast-follow release of 20+ fixes and 5 features, including lighter concern capture and a recorded reason for every override of a high-risk AI decision.</li>
+        <li>Product side of the business case: the savings model and an LLM cost-per-call model, comparing what the agents cost to run on each complaint call with the projected saving per call.</li>
+      </ul>
+      <p style="margin-top:12px;font-size:13px;color:var(--muted)">Next programme, requirements and design with the product owner:</p>
+      <div class="dg chain next" style="margin-top:8px">
+        <span>Complaint prevention</span><i>→</i>
+        <span>Resolution agent</span><i>→</i>
+        <span>Complex multi-system resolution</span><i>→</i>
+        <span>Live quality assurance</span>
+      </div>
+      <p class="dg-cap">Live quality assurance is prototyped as a real-time green or red quality signal, with nudges to the colleague mid-call.</p>
+
+      <div class="outcome"><b>Outcome</b><span>Released to production within six months, now in a phased rollout, with a person accountable for every decision that touches a customer.</span></div>
+      <div class="tags">
+        <span class="tag">Multi-agent orchestration</span><span class="tag">Real-time voice AI</span><span class="tag">Rule-governed LLM triage</span><span class="tag">Structured extraction</span><span class="tag">Human in the loop</span><span class="tag">AI observability</span><span class="tag">Controlled pilots</span><span class="tag">Capacity modelling</span><span class="tag">LLM unit economics</span><span class="tag">AI governance</span><span class="tag">Figma</span>
+      </div>
+    </article>
+  </section>
+
+  <section id="choosing">
+    <p class="kicker">Product strategy</p>
+    <h2>Choosing what AI should do first</h2>
+    <p class="section-lede">Most of the value in AI product work is picking the right problem. Two examples of scoring and sequencing use cases.</p>
+
+    <article class="card case" data-tags="Use-case discovery|Roadmap|Agentic AI|Value case|Human in the loop">
+      <div class="case-head"><h3>A 12-use-case agentic AI roadmap, agreed with leadership</h3><span class="kind">Delivered</span></div>
+      <p class="meta">A large UK financial services firm · customer operations</p>
+
+      <h4>From long list to roadmap</h4>
+      <div class="flow sm" role="list">
+        <div class="step" role="listitem"><b>12 use cases</b><span>agentic AI ideas for customer operations</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step ai" role="listitem"><b>Value-benefit scoring</b><span>seven criteria, below</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step" role="listitem"><b>Sequenced</b><span>quick wins first, fuller automation later</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="step human" role="listitem"><b>First use case live</b><span>prioritised scope now in delivery</span></div>
+      </div>
+      <div class="band">A person stays in the loop in every use case</div>
+      <div class="chiprow"><b>Scored on</b><span>Customer impact</span><span>Satisfaction</span><span>Colleague time saved</span><span>Cost</span><span>Regulatory and conduct risk</span><span>Technical feasibility</span><span>Time to value</span></div>
+
+      <h4>Role</h4>
+      <ul>
+        <li>Built the framework and took it to the customer operations directors to agree what to build first.</li>
+        <li>Advised against dropping human review on some call types: the AI was not yet accurate enough to run unsupervised on everything, and review stayed.</li>
+        <li>Owned the agentic transformation charter that frames the roadmap.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">AI portfolio strategy</span><span class="tag">Value-benefit scoring</span><span class="tag">Executive alignment</span><span class="tag">Human-in-the-loop operating model</span><span class="tag">Roadmap sequencing</span>
+      </div>
+    </article>
+
+    <article class="card case" data-tags="Use-case discovery|Human in the loop">
+      <div class="case-head"><h3>From 17 ideas to one agent in production</h3><span class="kind">Self-initiated</span></div>
+      <p class="meta">For project managers and business analysts</p>
+
+      <h4>Scoring method</h4>
+      <div class="dg funnel">
+        <div class="fn" style="--w:100%"><b>17</b><span>use cases in six categories, from requirements and documentation to Jira support, meetings and planning</span></div>
+        <div class="fn" style="--w:88%"><b>2</b><span>personas, business analysts and project managers, plus use cases that serve both</span></div>
+        <div class="fn" style="--w:76%"><b>/15</b><span>each scored 1 to 5 on business value, ease of build and ease of data sharing</span></div>
+        <div class="fn" style="--w:64%"><b>Fit</b><span>tool check for the top ones, then a ranked list with a demo</span></div>
+        <div class="fn last" style="--w:52%"><b>1</b><span>agent built and live</span></div>
+      </div>
+      <div class="score">
+        <div class="bar top"><span>Draft answers for project risk forms</span><div class="track"><div class="fill" style="width:80%"></div></div><b>12/15</b></div>
+        <div class="bar"><span>Draft test cases, process flows, minutes</span><div class="track"><div class="fill" style="width:73.3%"></div></div><b>11/15</b></div>
+        <div class="bar"><span>Find risks across a whole Jira board</span><div class="track"><div class="fill" style="width:33.3%"></div></div><b>5/15</b></div>
+      </div>
+
+      <h4>The agent</h4>
+      <div class="dg ab">
+        <div class="ab-col asis">
+          <h5>As-is</h5>
+          <ol>
+            <li>50+ yes-or-no questions answered by hand</li>
+            <li>A rationale written for each, across five sections and 15+ risk types</li>
+          </ol>
+          <div class="ab-metric"><b>~6 hrs</b><span>per project</span></div>
+        </div>
+        <div class="ab-mid" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+        <div class="ab-col tobe">
+          <h5>To-be</h5>
+          <ol>
+            <li><em class="who ai">AI</em>Copilot Studio agent drafts each answer and rationale from the project's documents, emails and discovery outputs</li>
+            <li><em class="who p">Person</em>Project manager checks the draft</li>
+            <li><em class="who p">Person</em>A review group agrees the final form</li>
+          </ol>
+          <div class="ab-metric"><b>~30 min</b><span>per project, 100+ active project managers</span></div>
+        </div>
+      </div>
+      <div class="chiprow"><b>Risk types</b><span>Conduct and regulatory</span><span>Data and technology</span><span>Economic crime</span><span>Financial and model</span><span>Operational, people, climate and strategic</span></div>
+      <div class="tags">
+        <span class="tag">Use-case scoring</span><span class="tag">Copilot Studio</span><span class="tag">Document-grounded drafting</span><span class="tag">Human review</span><span class="tag">Risk and compliance</span>
+      </div>
+    </article>
+  </section>
+
+  <section id="engagements">
+    <p class="kicker">Other engagements</p>
+    <h2>Proposals and internal projects</h2>
+    <p class="section-lede">Work beyond the main programme: proposals for financial services firms across North America, the UK and the Gulf, and internal projects. Open any card for the case study.</p>
+
+    <div class="engs">
+
+      <details class="card eng" data-tags="Proposals|Agentic AI|Sovereign AI|Regulated AI|Value case|Operating model|Human in the loop">
+        <summary>
+          <div>
+            <div class="top"><h3>Agentic AI centre of excellence for business analysis</h3><span class="kind">Proposal</span></div>
+            <p class="meta">A Saudi financial services firm · request for information through to proposal · 2026</p>
+            <p class="teaser">An agentic operating model for a business analysis team that also had to pass Saudi data-residency rules.</p>
+            <div class="tags"><span class="tag">Sovereign AI</span><span class="tag">Open-weight LLMs</span><span class="tag">Model selection</span><span class="tag">Data residency</span><span class="tag">Agent hierarchy</span><span class="tag">Value case</span><span class="tag">Proposal</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The problem</h4>
+          <p>The firm's business analysis team could not keep pace with demand for change and had no standard way to size work. It wanted a centre of excellence with AI built in, and any AI had to stay inside Saudi data-residency rules, which ruled out sending the firm's data to offshore frontier-model APIs.</p>
+
+          <h4>The proposal: from pods to agentic pods</h4>
+          <div class="dg stages">
+            <div class="stage"><span class="ix">Stage 1</span><b>Human analyst pods</b><div class="crew"><span class="ico p"><svg><use href="#i-person"/></svg></span><span class="ico p"><svg><use href="#i-person"/></svg></span><span class="ico p"><svg><use href="#i-person"/></svg></span></div></div>
+            <div class="stage"><span class="ix">Stage 2</span><b>Human-and-agent pods</b><div class="crew"><span class="ico p"><svg><use href="#i-person"/></svg></span><span class="ico p"><svg><use href="#i-person"/></svg></span><span class="ico a"><svg><use href="#i-agent"/></svg></span></div></div>
+            <div class="stage end"><span class="ix">Stage 3</span><b>Fully agentic pods</b><div class="crew"><span class="ico p"><svg><use href="#i-person"/></svg></span><span class="ico a"><svg><use href="#i-agent"/></svg></span><span class="ico a"><svg><use href="#i-agent"/></svg></span></div></div>
+          </div>
+          <p class="dg-cap">People keep the judgement and the stakeholder calls at every stage.</p>
+
+          <div class="dg chain next" style="margin-top:12px">
+            <span>Orchestrator</span><i>→</i><span>Super-agents</span><i>→</i><span>Utility agents</span>
+          </div>
+          <div class="chiprow"><b>Control tower, mapped to agents</b><span>Demand intake</span><span>Prioritisation</span><span>Capacity</span><span>Performance</span><span>Continuous improvement</span></div>
+          <div class="chiprow arch"><b>Lifecycle agents</b><span>Demand intake</span><span>Requirement drafting</span><span>Traceability</span><span>Gap analysis</span><span>Change impact</span><span>Test validation</span><span>Release readiness</span></div>
+          <p class="dg-cap">On a model-agnostic platform hosted in-country, with none of the firm's data used to train external models.</p>
+
+          <h4>Where the models run</h4>
+          <div class="dg boundary">
+            <div class="zone">
+              <span class="zl">Inside the country</span>
+              <div class="tiers">
+                <div class="tier">Arabic-capable open-weight models, such as Falcon and Jais<em>Primary</em></div>
+                <div class="tier">National sovereign model<em>Complement</em></div>
+                <div class="tier">Global frontier models through approved in-country hosting<em class="amber">Narrow, hard tasks</em></div>
+              </div>
+            </div>
+            <div class="offshore"><span class="x"><svg><use href="#i-x"/></svg></span><b>Offshore frontier-model APIs</b>Ruled out by data residency</div>
+          </div>
+          <div class="chiprow"><b>Options scored on</b><span>Model ownership</span><span>Data sovereignty</span><span>Cost efficiency</span><span>Speed to deploy</span><span>Model quality</span></div>
+          <p class="dg-cap">Self-hosted open-weight models (Llama, Mistral, Falcon, Qwen, DeepSeek) were compared with frontier models on an in-country sovereign cloud. The principle: size the model to the task, since requirements drafting and summarising run well on 7B to 34B models.</p>
+
+          <h4>Role on the bid</h4>
+          <ul>
+            <li>Drove the core bid work in a team of two to three, alongside the main product role.</li>
+            <li>Captured discovery on the first call with the firm; those notes became the baseline for the value case.</li>
+            <li>Wrote the point of view and approach sections, assembled the submission and built the value-case model behind the headline number.</li>
+            <li>Co-built the deployment comparison and the sovereignty briefing for senior stakeholders, and built a 52-slide enablement deck on Claude, Claude Code and agent building.</li>
+          </ul>
+          <div class="outcome"><b>Recommendation</b><span>Open-weight models in-country as the foundation, with frontier models only through approved in-country hosting for narrow, hard tasks. The value case showed more change delivered at the same headcount, staged so each phase pays back.</span></div>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Proposals|Use-case discovery|Roadmap">
+        <summary>
+          <div>
+            <div class="top"><h3>Finance AI use cases and roadmap</h3><span class="kind">Proposal</span></div>
+            <p class="meta">A global financial services firm · finance function</p>
+            <p class="teaser">Finding where generative AI helps a finance function, and planning how to deliver it.</p>
+            <div class="tags"><span class="tag">Use-case discovery</span><span class="tag">Roadmap</span><span class="tag">Proposals</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The problem</h4>
+          <p>The firm's finance AI team wanted to know where generative AI would create value across finance work, and how to get it delivered.</p>
+          <h4>The approach</h4>
+          <div class="flow sm" role="list">
+            <div class="step" role="listitem"><b>Market research</b><span>where finance teams use generative AI</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step" role="listitem"><b>Use cases</b><span>identified across finance work</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step ai" role="listitem"><b>Prioritised</b><span>with a value case</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step human" role="listitem"><b>Delivery</b><span>roadmap, team structure and plan</span></div>
+          </div>
+          <p class="dg-cap">With the pursuit team; contribution covered the market research, use-case prioritisation, value case and approach sections.</p>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Proposals|Sovereign AI|Regulated AI">
+        <summary>
+          <div>
+            <div class="top"><h3>AI strategy under Saudi data-residency rules</h3><span class="kind">Proposals</span></div>
+            <p class="meta">Saudi-regulated financial services firms · Gulf market · 2026</p>
+            <p class="teaser">Making agentic AI proposals deployable where frontier models cannot be hosted in-country.</p>
+            <div class="tags"><span class="tag">Sovereign AI</span><span class="tag">Regulated AI</span><span class="tag">Proposals</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The constraint</h4>
+          <div class="dg boundary">
+            <div class="zone">
+              <span class="zl">Must stay in-country</span>
+              <div class="tiers">
+                <div class="tier">Sensitive customer and firm data</div>
+                <div class="tier">Model inference that reads it</div>
+                <div class="tier">Models deployable in-country<em>Evaluated</em></div>
+              </div>
+            </div>
+            <div class="offshore"><span class="x"><svg><use href="#i-x"/></svg></span><b>Frontier models used elsewhere</b>Not available for in-country deployment</div>
+          </div>
+          <h4>Contribution</h4>
+          <ul>
+            <li>Evaluated models that could be deployed within the constraint, so each proposal carried a workable hosting approach.</li>
+            <li>Research, use-case prioritisation, value cases and approach sections for AI strategy proposals across the Saudi and wider Gulf market.</li>
+          </ul>
+          <div class="outcome"><b>Outcome</b><span>Proposals designed around what in-country rules allow, instead of assuming public AI services.</span></div>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Proposals|Payments">
+        <summary>
+          <div>
+            <div class="top"><h3>Corporate payments modernisation</h3><span class="kind">Proposal</span></div>
+            <p class="meta">A North American financial services firm</p>
+            <p class="teaser">Shaping a proposal to modernise a firm's corporate payments.</p>
+            <div class="tags"><span class="tag">Payments</span><span class="tag">Proposals</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The problem</h4>
+          <p>The firm was looking for a partner to modernise its corporate payments.</p>
+          <h4>Sections contributed</h4>
+          <div class="dg chain">
+            <span>Market research</span><i>→</i><span>Use-case identification</span><i>→</i><span>Value case</span><i>→</i><span>Point of view</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Agentic AI|Payments">
+        <summary>
+          <div>
+            <div class="top"><h3>Agentic AI for payment disputes</h3><span class="kind">Point of view</span></div>
+            <p class="meta">Point of view · May 2026</p>
+            <p class="teaser">How agentic AI can support corporate payment dispute resolution.</p>
+            <div class="tags"><span class="tag">Agentic AI</span><span class="tag">Payments</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>What it is</h4>
+          <p>A co-authored point of view on applying agentic AI to corporate payment dispute resolution, used in conversations with financial services firms.</p>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Operating model|Agentic AI|Human in the loop">
+        <summary>
+          <div>
+            <div class="top"><h3>Business analysis centre of excellence</h3><span class="kind">Internal</span></div>
+            <p class="meta">Internal project</p>
+            <p class="teaser">A reusable model for transforming a business analysis function, with agents across the whole analysis lifecycle.</p>
+            <div class="tags"><span class="tag">Operating model</span><span class="tag">Agentic AI</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>What it is</h4>
+          <p>A reusable way to set up and run a business analysis centre of excellence, built from proposal learnings so future projects do not start from scratch.</p>
+          <h4>From model to working agent</h4>
+          <div class="flow sm" role="list">
+            <div class="step" role="listitem"><b>Proposal learnings</b><span>what worked across bids</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step" role="listitem"><b>CoE model</b><span>ways of working and demand management</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step ai" role="listitem"><b>Lifecycle agent</b><span>in build, see Agentic solutions</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Operating model|Regulated AI">
+        <summary>
+          <div>
+            <div class="top"><h3>AI-first operating model for a central bank</h3><span class="kind">Internal</span></div>
+            <p class="meta">Internal project</p>
+            <p class="teaser">How a central bank could organise itself around AI.</p>
+            <div class="tags"><span class="tag">Operating model</span><span class="tag">Regulated AI</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>What it is</h4>
+          <p>A model describing an AI operating model for a central bank, as part of a wider AI operating-model effort.</p>
+        </div>
+      </details>
+
+      <details class="card eng" data-tags="Merger integration|Operating model">
+        <summary>
+          <div>
+            <div class="top"><h3>Cards merger integration playbook</h3><span class="kind">Internal</span></div>
+            <p class="meta">Internal project</p>
+            <p class="teaser">A method for deciding what happens to each cards product when two firms merge.</p>
+            <div class="tags"><span class="tag">Merger integration</span><span class="tag">Operating model</span></div>
+          </div>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></span>
+        </summary>
+        <div class="eng-body">
+          <h4>The method</h4>
+          <div class="flow sm" role="list">
+            <div class="step" role="listitem"><b>1 · Refine</b><span>both firms' product lists</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step" role="listitem"><b>2 · Assess gaps</b><span>product against product</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="step human" role="listitem"><b>3 · Decide</b><span>product by product</span></div>
+          </div>
+          <div class="chiprow arch"><b>Decision</b><span>Adopt</span><span>Migrate</span><span>Combine</span><span>Retire</span><span>Rebuild</span></div>
+          <p class="dg-cap">The method was later encoded in a nine-agent merger harmonisation system (see Agentic solutions).</p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="demo">
+    <p class="kicker">Demo</p>
+    <h2>See it working</h2>
+    <p class="section-lede">Four builds with their agents at work, on synthetic data. Screens are blurred because the work is proprietary; the full walkthrough is shared on request.</p>
+    <div class="card gate" id="gate">
+      <video class="teaser" autoplay muted loop playsinline controls preload="auto" poster="media/teaser-poster.jpg" aria-label="Teaser: the agents in each build, with blurred screens">
+        <source src="media/teaser.webm" type="video/webm">
+        <source src="media/teaser.mp4" type="video/mp4">
+      </video>
+      <div class="gate-bar">
+        <div class="gate-box" id="gate-box">
+          <div class="gate-copy">
+            <span class="lock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></span>
+            <div><h3>Want more detail?</h3><p>This is proprietary work, so details are shared one to one. Drop your email and a private link to the full walkthrough follows, usually within a day.</p></div>
+          </div>
+          <form class="gate-form" id="gate-form" novalidate>
+            <label class="sr" for="g-email">Email</label>
+            <input id="g-email" name="email" type="email" required placeholder="Your email" autocomplete="email">
+            <label class="sr" for="g-org">Company, optional</label>
+            <input id="g-org" name="company" type="text" placeholder="Company (optional)" autocomplete="organization">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn btn-primary">Request access</button>
+          </form>
+          <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <ul class="demo-list" aria-label="What the demo covers">
+      <li>Contact-centre AI platform</li>
+      <li>Merger harmonisation</li>
+      <li>Relationship-manager assistant</li>
+      <li>Business analysis lifecycle agent</li>
+    </ul>
+    <p class="demo-note">No sound. Screens come from working builds on synthetic data, with firm names and branding replaced; the agent activity is replayed over them.</p>
+  </section>
+
+  <section id="builds">
+    <p class="kicker">Hands on</p>
+    <h2>Agentic solutions</h2>
+    <p class="section-lede">Working solutions, often built with Claude and Claude Code, so requirements come from something that runs.</p>
+    <div class="builds">
+
+      <div class="card build wide" data-tags="Agentic AI|Human in the loop|Prototyping|Roadmap">
+        <div class="head"><h3>Agentic assistant for corporate relationship managers</h3><span class="kind demo">In progress</span></div>
+        <p>Client, portfolio, transaction and risk data sit in separate systems, so corporate relationship managers lose time to research, meeting preparation and admin. Being built end to end, from the product requirements to a React front end, a local build and AWS deployment, on synthetic data.</p>
+        <h4>Architecture</h4>
+        <div class="dg layers">
+          <div class="ly human"><b>Relationship manager</b><div class="nodes"><span class="node">Decides. AI finds, recommends and drafts</span></div></div>
+          <div class="ly guard"><b>Guardrails</b><div class="nodes"><span class="node">Every request passes the guardrails first</span></div></div>
+          <div class="ly ai"><b>Orchestrator</b><div class="nodes"><span class="node core">Plans and routes each request</span></div></div>
+          <div class="ly"><b>Agents</b><div class="nodes"><span class="node">Workflow agents</span><span class="node">Shared utility agents</span></div></div>
+          <div class="ly"><b>Data layer</b><div class="nodes"><span class="node">RAG over documents</span><span class="node">Text-to-SQL over structured data</span></div></div>
+          <div class="ly guard"><b>Trust</b><div class="nodes"><span class="node">Evidence and lineage on every answer</span><span class="node">Audit ledger for actions</span><span class="node">Safe fallback path</span></div></div>
+        </div>
+        <h4>Scope model</h4>
+        <div class="ministats">
+          <div><b>9</b><span>domains</span></div>
+          <div><b>71</b><span>capabilities</span></div>
+          <div><b>206</b><span>features</span></div>
+          <div><b>4</b><span>first-wave use cases</span></div>
+        </div>
+        <div class="chiprow arch"><b>Capabilities</b><span>Client 360</span><span>Next-best actions</span><span>Wallet and white-space</span><span>Meeting lifecycle</span></div>
+        <p class="dg-cap">The PRD covers persona, the redesigned relationship-manager journey, hero capabilities, demo storyline, phasing, data architecture and human-control principles.</p>
+        <div class="tags"><span class="tag">Orchestrator and workflow agents</span><span class="tag">RAG</span><span class="tag">Text-to-SQL</span><span class="tag">Evidence and lineage</span><span class="tag">Guardrails</span><span class="tag">PRD</span><span class="tag">AWS</span></div>
+      </div>
+
+      <div class="card build" data-tags="Agentic AI|Merger integration|Prototyping">
+        <div class="head"><h3>Merger harmonisation system</h3><span class="kind demo">Demo</span></div>
+        <p>When two financial services firms merge, every product needs a decision. Nine agents do the first pass, hub and spoke.</p>
+        <h4>The agents</h4>
+        <div class="dg hub">
+          <svg class="spokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"><line x1="50" y1="50" x2="16" y2="16" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="50" y2="16" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="84" y2="16" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="16" y2="50" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="84" y2="50" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="16" y2="84" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="50" y2="84" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="84" y2="84" vector-effect="non-scaling-stroke"/></g></svg>
+          <div class="core">Orchestrator<small>dispatches</small></div>
+          <div>Portfolio refinement</div>
+          <div>Attribute mapping</div>
+          <div>Gap analysis</div>
+          <div>Regulatory compliance</div>
+          <div>Impact scoring</div>
+          <div>Decision archetype</div>
+          <div>Design-principles validation</div>
+          <div>Playbook synthesis</div>
+        </div>
+        <h4>Method as code</h4>
+        <div class="chiprow" style="margin-top:0"><b>Compares</b><span>Features and benefits</span><span>Pricing and fees</span><span>Eligibility and credit terms</span><span>Service</span><span>Controls and compliance</span></div>
+        <div class="chiprow arch"><b>Decides</b><span>Adopt</span><span>Migrate</span><span>Hybrid</span><span>Decommission</span><span>Rebuild</span></div>
+        <p class="dg-cap">Configuration-driven: upload a firm's product documents and it detects the firm and runs the gap analysis across retail, wholesale and cards products, checked against five design principles. React, TypeScript, Tailwind, React Flow, Recharts, FastAPI and Claude.</p>
+        <div class="tags"><span class="tag">Hub-and-spoke agents</span><span class="tag">Methodology as code</span><span class="tag">Post-merger integration</span><span class="tag">React Flow</span><span class="tag">Claude</span></div>
+      </div>
+
+      <div class="card build" data-tags="Agentic AI|Human in the loop|Prototyping|Regulated AI">
+        <div class="head"><h3>Contact-centre AI platform</h3><span class="kind demo">Demo</span></div>
+        <p>A customer chat portal and a colleague console, built in Claude Code on an internal complaints-management solution and made market-agnostic. Demoed to financial services firms.</p>
+        <h4>The platform</h4>
+        <div class="dg layers">
+          <div class="ly"><b>Channels</b><div class="nodes"><span class="node">Customer chat portal</span><span class="node">Email</span><span class="node">Callback</span><span class="node">Colleague console</span></div></div>
+          <div class="ly guard"><b>Guardrails</b><div class="nodes"><span class="node">Input validation</span><span class="node">PII redaction</span><span class="node">Role-based access</span></div></div>
+          <div class="ly ai"><b>Six agents</b><div class="nodes"><span class="node core">Orchestrator</span><span class="node">Chat, with tools and streaming</span><span class="node">Triage</span><span class="node">Summarisation</span><span class="node">Product supplier</span><span class="node">Identity verification</span></div></div>
+        </div>
+        <h4>Triage routing</h4>
+        <div class="dg route">
+          <div class="src"><b>Four-question triage</b><span>every case gets its own reference ID</span></div>
+          <div class="to" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+          <div class="outs">
+            <div>Query <small>· auto-resolution flow</small></div>
+            <div>Concern</div>
+            <div class="hot">Complaint</div>
+            <div>Supplier referral</div>
+          </div>
+        </div>
+        <p class="dg-cap">Need-to-know access for frontline and supervisor roles, on 1,500+ synthetic customers. FastAPI, Python, SQLite, React, Vite, Tailwind and Claude tool use with server-sent events.</p>
+        <div class="tags"><span class="tag">Tool use</span><span class="tag">Streaming</span><span class="tag">Triage routing</span><span class="tag">PII redaction</span><span class="tag">Role-based access</span><span class="tag">Claude Code</span></div>
+      </div>
+
+      <div class="card build" data-tags="Agentic AI|Operating model">
+        <div class="head"><h3>Business analysis lifecycle agent</h3><span class="kind">Reusable solution</span></div>
+        <p>An agentic solution for the whole business analysis lifecycle and for running a centre of excellence, including demand management. Built to be reused across future programmes.</p>
+        <h4>The lifecycle it covers</h4>
+        <div class="dg chain">
+          <span>Demand intake</span><i>→</i><span>Requirements</span><i>→</i><span>Traceability</span><i>→</i><span>Gap analysis</span><i>→</i><span>Change impact</span><i>→</i><span>Test validation</span><i>→</i><span>Release readiness</span><span class="loop">↺ next demand</span>
+        </div>
+        <p class="dg-cap">End to end, not a single task.</p>
+        <div class="tags"><span class="tag">BA lifecycle</span><span class="tag">Demand management</span><span class="tag">Centre of excellence</span></div>
+      </div>
+
+      <div class="card build" data-tags="Human in the loop|Use-case discovery">
+        <div class="head"><h3>Project risk-assessment agent</h3><span class="kind live">In production</span></div>
+        <p>Drafts every yes-or-no answer and rationale across a 50+ question, five-section risk and impact assessment from the project's own documents; a person verifies before it is shared.</p>
+        <div class="dg ab" style="margin-top:12px">
+          <div class="ab-col asis"><h5>As-is</h5><div class="ab-metric" style="margin-top:0"><b>~6 hrs</b><span>by hand, per project</span></div></div>
+          <div class="ab-mid" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+          <div class="ab-col tobe"><h5>To-be</h5><div class="ab-metric" style="margin-top:0"><b>~30 min</b><span>AI draft, person verifies</span></div></div>
+        </div>
+        <p class="dg-cap">Live with 100+ active project managers.</p>
+        <div class="tags"><span class="tag">Copilot Studio</span><span class="tag">Document-grounded drafting</span><span class="tag">Human review</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="earlier">
+    <p class="kicker">Earlier</p>
+    <h2>Earlier AI work</h2>
+    <div class="builds">
+      <div class="card build">
+        <div class="head"><h3>Chatbot quality metrics at a GenAI start-up</h3><span class="kind">2024</span></div>
+        <p>Measuring answer quality for a GPT-based customer-support chatbot, before "evals" was a mainstream product skill.</p>
+        <div class="dg ab" style="margin-top:12px">
+          <div class="ab-col asis"><h5>Before</h5><ol><li>Thumbs up and down</li></ol></div>
+          <div class="ab-mid" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+          <div class="ab-col tobe"><h5>After</h5><ol><li>"That helped" and "Talk to a person"</li><li>A five-point rating prompt</li></ol></div>
+        </div>
+        <div class="chiprow arch"><b>Metrics</b><span>CSAT</span><span>Assumed resolution</span><span>Confirmed resolution</span><span>Escalation rate</span></div>
+        <p class="dg-cap">Assumed resolution read sentiment on affirmative replies. A trend dashboard was designed, and four rival AI support bots were benchmarked hands-on.</p>
+        <div class="tags"><span class="tag">Chatbot evaluation</span><span class="tag">Resolution metrics</span><span class="tag">Competitive benchmarking</span></div>
+      </div>
+      <div class="card build">
+        <div class="head"><h3>Bilingual sentiment pipeline</h3><span class="kind">IIM Bangalore</span></div>
+        <p>Turning about 50,000 English and Hindi visitor reviews into customer-experience fixes for a large temple's management, with all the technical work led end to end.</p>
+        <h4>The pipeline</h4>
+        <div class="dg chain">
+          <span>50,000 reviews</span><i>→</i><span>Cleaning, tokenisation, language detection</span><i>→</i><span>LLM synthetic reviews rebalance classes</span><i>→</i><span>Fine-tuned Hugging Face transformers</span><i>→</i><span>10+ recommendations</span>
+        </div>
+        <p class="dg-cap">Multi-class sentiment on open-source models.</p>
+        <div class="tags"><span class="tag">Fine-tuning</span><span class="tag">Hugging Face</span><span class="tag">Synthetic data</span><span class="tag">Multilingual NLP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolkit">
+    <div class="two">
+      <div class="card list">
+        <h3>Toolkit</h3>
+        <ul>
+          <li>Agent design<small>Orchestrator and specialist agents, shared state and context compaction, rule-governed LLM classification, structured extraction, tool use, streaming, RAG, text-to-SQL</small></li>
+          <li>Trust and control<small>Human-in-the-loop approval, override capture with reasons, guardrails and PII redaction, role-based access, audit events and AI observability, evidence lineage, explainability requirements</small></li>
+          <li>Evaluation and economics<small>Controlled pilots against a control group, two-version tests, chatbot resolution metrics, LLM cost per interaction, capacity and concurrency modelling, value cases with payback</small></li>
+          <li>Models and deployment<small>Claude, Copilot Studio, open-weight models (Llama, Mistral, Falcon, Jais, Qwen), sovereign and in-country hosting, Hugging Face fine-tuning, AWS</small></li>
+          <li>Building and product<small>Claude Code, Python, FastAPI, TypeScript, React, Vite, Figma, Jira, Confluence, Excel</small></li>
+        </ul>
+      </div>
+      <div class="card list">
+        <h3>AI credentials and teaching</h3>
+        <ul>
+          <li>Claude Certified Associate, Foundations<small>Anthropic · use-case discovery, prompt engineering, tool integration, MCP and agentic workflows</small></li>
+          <li>Trainings on Copilot and building AI agents<small>Internal sessions for financial services and data and AI colleagues</small></li>
+          <li>Agentic AI series for financial services<small>LinkedIn, plus a prompt library for common tasks</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="shell">
+    <p class="kicker" style="color:#4fb3ff">Contact</p>
+    <h2>Let's talk</h2>
+    <p>Happy to talk about AI products in financial services.</p>
+    <div class="cta">
+      <a class="btn btn-primary js-mail" href="#contact">Email me</a>
+      <a class="btn btn-glass" href="https://www.linkedin.com/in/snehanshu-mishra/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-glass" href="https://github.com/snehanshu-mishra" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-glass" href="../index.html">Full portfolio</a>
+    </div>
+    <small>Firm names are withheld and figures are rounded. Pilot results come from the pilot group. Demo screens use synthetic data, with names changed.</small>
+  </div>
+</footer>
+
+<script>
+/* Live constellation behind the hero: drifting points, linked when close, drawn toward the cursor. */
+(function () {
+  var canvas = document.getElementById("hero-canvas");
+  var hero = document.getElementById("top");
+  if (!canvas || !canvas.getContext) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var ctx = canvas.getContext("2d");
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, pts = [], raf = null, running = true;
+  var mouse = { x: -9999, y: -9999 };
+  var LINK = 140, MOUSE_LINK = 180;
+
+  function size() {
+    W = canvas.offsetWidth; H = canvas.offsetHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function seed() {
+    size();
+    var n = Math.max(28, Math.min(80, Math.round((W * H) / 16000)));
+    pts = [];
+    for (var i = 0; i < n; i++) {
+      pts.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.4 + 0.6, a: Math.random() * 0.45 + 0.35
+      });
+    }
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    var i, j, p, q, dx, dy, d;
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      dx = mouse.x - p.x; dy = mouse.y - p.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < MOUSE_LINK && d > 1) { p.vx += dx / d * 0.006; p.vy += dy / d * 0.006; }
+      p.vx *= 0.995; p.vy *= 0.995;
+      var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+      if (sp < 0.08) { p.vx += (Math.random() - 0.5) * 0.04; p.vy += (Math.random() - 0.5) * 0.04; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+    }
+    ctx.lineWidth = 0.7;
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      for (j = i + 1; j < pts.length; j++) {
+        q = pts[j]; dx = p.x - q.x; dy = p.y - q.y;
+        if (Math.abs(dx) > LINK || Math.abs(dy) > LINK) continue;
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d < LINK) {
+          ctx.strokeStyle = "rgba(120,190,255," + ((1 - d / LINK) * 0.32).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < MOUSE_LINK) {
+        ctx.strokeStyle = "rgba(150,210,255," + ((1 - d / MOUSE_LINK) * 0.45).toFixed(3) + ")";
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i];
+      ctx.fillStyle = "rgba(180,220,255," + p.a + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    raf = running ? requestAnimationFrame(frame) : null;
+  }
+  function start() { if (!raf) { running = true; raf = requestAnimationFrame(frame); } }
+  function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+
+  hero.addEventListener("pointermove", function (e) {
+    var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  hero.addEventListener("pointerleave", function () { mouse.x = mouse.y = -9999; });
+
+  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(seed, 150); });
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }).observe(hero);
+  }
+  seed(); start();
+})();
+</script>
+
+<script>
+/* Demo access: the full video is not on this site. A request emails the owner, who replies with a private link. */
+(function () {
+  var ADDR = ["snehanshu1", "mishra"].reverse().join(".") + String.fromCharCode(64) + ["com", "gmail"].reverse().join(".");
+  var ENDPOINT = "https://formsubmit.co/ajax/" + ADDR;
+  var MAILTO = "mailto:" + ADDR + "?subject=" + encodeURIComponent("Demo video request");
+  var form = document.getElementById("gate-form"); if (!form) return;
+  var box = document.getElementById("gate-box");
+  var msg = document.getElementById("gate-msg");
+  var btn = form.querySelector("button");
+  var teaser = document.querySelector("#gate video");
+  if (teaser && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { teaser.removeAttribute("autoplay"); teaser.pause(); }
+
+  function fail(text) {
+    msg.innerHTML = text + ' Or <a href="' + MAILTO + '">email directly</a>.';
+    btn.disabled = false; btn.textContent = "Request access";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    var org = form.company.value.trim();
+    if (form._honey.value) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Please enter a valid email address."; form.email.focus(); return; }
+    btn.disabled = true; btn.textContent = "Sending…"; msg.textContent = "";
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        email: email,
+        company_and_role: org || "(not given)",
+        page: location.href,
+        _subject: "Portfolio: demo video request from " + email,
+        _template: "table",
+        _captcha: "false",
+        _autoresponse: "Thanks for your interest in the demo of my agentic AI builds. I will send you a private link shortly. Snehanshu Mishra"
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        var ok = res.ok && (res.j.success === true || res.j.success === "true");
+        if (!ok) { fail("The request could not be sent just now."); return; }
+        box.innerHTML = '<div class="gate-done"><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-check" style="color:#fff"/></svg></span>' +
+          '<div><h3>Request sent</h3><p>A private link will reach <b></b> shortly.</p></div></div>';
+        box.querySelector("b").textContent = email;
+        box.setAttribute("tabindex", "-1"); box.focus();
+      })
+      .catch(function () { fail("The request could not be sent just now."); });
+  });
+})();
+</script>
+
+<script>
+/* "Email me": the address is assembled only on click, so it never appears in the page. */
+(function () {
+  var a = ["snehanshu1", "mishra"].reverse().join(".") + String.fromCharCode(64) + ["com", "gmail"].reverse().join(".");
+  [].forEach.call(document.querySelectorAll(".js-mail"), function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); location.href = "mailto:" + a; });
+  });
+})();
+</script>
+</body>
+</html>
